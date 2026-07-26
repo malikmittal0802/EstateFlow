@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controller.CustomerMasterController"
+            stylesheets="@../css/style.css"
+            styleClass="root-pane">
+
+    <!-- ========================================================= -->
+    <!-- HEADER -->
+    <!-- ========================================================= -->
+
+    <top>
+
+        <VBox>
+
+            <HBox alignment="CENTER"
+                  prefHeight="62"
+                  styleClass="header-pane">
+
+                <padding>
+                    <Insets top="0"
+                            right="28"
+                            bottom="0"
+                            left="28"/>
+                </padding>
+
+                <!-- LEFT : BACK BUTTON -->
+
+                <Button fx:id="btnBack"
+                        onAction="#doBack"
+                        styleClass="header-back-button">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER" spacing="6">
+
+                            <SVGPath styleClass="btn-icon-light"
+                                     content="M15 5L8 12L15 19"/>
+
+                            <Label text="Back"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+                <!-- LEFT SPACER -->
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- CENTER TITLE -->
+
+                <HBox alignment="CENTER">
+
+
+                    <Label text="Customer Master"
+                           styleClass="header-title"/>
+
+                </HBox>
+
+                <!-- RIGHT SPACER -->
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Invisible spacer equal to back button -->
+
+                <Region prefWidth="92"/>
+
+            </HBox>
+
+            <Region styleClass="brass-rule"/>
+
+        </VBox>
+
+    </top>
+
+    <!-- ========================================================= -->
+    <!-- CENTER -->
+    <!-- ========================================================= -->
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    pannable="true"
+                    styleClass="main-scroll">
+
+        <content>
+
+        <VBox spacing="14"
+              styleClass="main-container">
+
+            <padding>
+
+                <Insets top="18"
+                        right="30"
+                        bottom="18"
+                        left="30"/>
+
+            </padding>
+
+            <!-- ========================================================= -->
+            <!-- SEARCH CARD -->
+            <!-- ========================================================= -->
+
+            <VBox spacing="12"
+                  styleClass="card">
+
+                <Label text="SEARCH CUSTOMER"
+                       styleClass="card-title"/>
+
+                <HBox alignment="CENTER_LEFT"
+                      spacing="15">
+
+                    <Label text="Mobile Number"
+                           prefWidth="120"
+                           styleClass="field-label"/>
+
+                    <TextField fx:id="txtSearchMobile"
+                               promptText="Enter mobile number"
+                               prefHeight="38"
+                               HBox.hgrow="ALWAYS"
+                               maxWidth="420"
+                               styleClass="input-field"/>
+
+                    <Button fx:id="btnSearch"
+                            prefWidth="125"
+                            prefHeight="38"
+                            styleClass="primary-button"
+                            onAction="#doSearch">
+
+                        <graphic>
+
+                            <HBox alignment="CENTER"
+                                  spacing="7">
+
+                                <SVGPath styleClass="btn-icon-light"
+                                         content="M10.5 3a7.5 7.5 0 1 0 4.65 13.4l4.72 4.73a1 1 0 0 0 1.42-1.42l-4.73-4.72A7.5 7.5 0 0 0 10.5 3Zm-5.5 7.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"/>
+
+                                <Label text="Search"
+                                       styleClass="btn-label-light"/>
+
+                            </HBox>
+
+                        </graphic>
+
+                    </Button>
+
+                </HBox>
+
+            </VBox>
+            <!-- ========================================================= -->
+            <!-- BASIC INFORMATION -->
+            <!-- ========================================================= -->
+
+            <VBox spacing="14"
+                  styleClass="card">
+
+                <Label text="BASIC INFORMATION"
+                       styleClass="card-title"/>
+
+                <GridPane hgap="40"
+                          vgap="14"
+                          maxWidth="Infinity">
+
+                    <columnConstraints>
+
+                        <ColumnConstraints
+                                prefWidth="150"/>
+
+                        <ColumnConstraints
+                                hgrow="ALWAYS"
+                                fillWidth="true"/>
+
+                        <ColumnConstraints
+                                prefWidth="150"/>
+
+                        <ColumnConstraints
+                                hgrow="ALWAYS"
+                                fillWidth="true"/>
+
+                    </columnConstraints>
+
+                    <!-- ROW 1 -->
+
+                    <Label text="Mobile Number *"
+                           styleClass="field-label"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="txtMobile"
+                               promptText="Enter mobile number"
+                               prefHeight="38"
+                               maxWidth="Infinity"
+                               styleClass="input-field"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="Customer Type *"
+                           styleClass="field-label"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="2"/>
+
+                    <ComboBox fx:id="cmbCustomerType"
+                              promptText="Select type"
+                              prefHeight="38"
+                              maxWidth="Infinity"
+                              styleClass="combo-box,input-field"
+                              GridPane.rowIndex="0"
+                              GridPane.columnIndex="3"/>
+
+                    <!-- ROW 2 -->
+
+                    <Label text="Customer Name *"
+                           styleClass="field-label"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="txtName"
+                               promptText="Enter customer name"
+                               prefHeight="38"
+                               maxWidth="Infinity"
+                               styleClass="input-field"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="City"
+                           styleClass="field-label"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="2"/>
+
+                    <TextField fx:id="txtCity"
+                               promptText="Enter city"
+                               prefHeight="38"
+                               maxWidth="Infinity"
+                               styleClass="input-field"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="3"/>
+
+                    <!-- ROW 3 -->
+
+                    <Label text="Email Address"
+                           styleClass="field-label"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="txtEmail"
+                               promptText="name@example.com"
+                               prefHeight="38"
+                               maxWidth="Infinity"
+                               styleClass="input-field"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="PAN Number"
+                           styleClass="field-label"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="2"/>
+
+                    <TextField fx:id="txtPan"
+                               promptText="ABCDE1234F"
+                               prefHeight="38"
+                               maxWidth="Infinity"
+                               styleClass="input-field"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="3"/>
+
+                    <!-- ROW 4 -->
+
+                    <Label text="Aadhaar Number"
+                           styleClass="field-label"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="txtAadhaar"
+                               promptText="12-digit Aadhaar number"
+                               prefHeight="38"
+                               maxWidth="Infinity"
+                               styleClass="input-field"
+                               GridPane.rowIndex="3"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="State"
+                           styleClass="field-label"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="2"/>
+
+                    <TextField fx:id="txtState"
+                               promptText="Enter state"
+                               prefHeight="38"
+                               maxWidth="Infinity"
+                               styleClass="input-field"
+                               GridPane.rowIndex="3"
+                               GridPane.columnIndex="3"/>
+
+                    <!-- ROW 5 -->
+
+                    <Label text="Address"
+                           styleClass="field-label"
+                           GridPane.rowIndex="4"
+                           GridPane.columnIndex="0"
+                           GridPane.valignment="TOP"/>
+
+                    <TextArea fx:id="txtAddress"
+                              promptText="Enter complete address"
+                              wrapText="true"
+                              prefRowCount="3"
+                              prefHeight="80"
+                              maxWidth="Infinity"
+                              styleClass="input-field"
+                              GridPane.rowIndex="4"
+                              GridPane.columnIndex="1"
+                              GridPane.columnSpan="3"/>
+
+                </GridPane>
+
+            </VBox>
+            <!-- ========================================================= -->
+            <!-- IDENTITY DOCUMENTS -->
+            <!-- ========================================================= -->
+
+            <VBox spacing="12"
+                  styleClass="card"
+                  VBox.vgrow="ALWAYS">
+
+                <Label text="IDENTITY DOCUMENTS"
+                       styleClass="card-title"/>
+
+                <HBox spacing="25"
+                      alignment="CENTER"
+                      fillHeight="true">
+
+                    <!-- ================================================= -->
+                    <!-- CUSTOMER PHOTO -->
+                    <!-- ================================================= -->
+
+                    <VBox alignment="TOP_CENTER"
+                          spacing="10"
+                          HBox.hgrow="ALWAYS"
+                          maxWidth="Infinity">
+
+                        <Label text="Customer Photo"
+                               styleClass="document-title"/>
+
+                        <StackPane styleClass="image-box"
+                                   maxWidth="Infinity"
+                                   prefHeight="180">
+
+                            <ImageView fx:id="imgCustomer"
+                                       fitWidth="180"
+                                       fitHeight="145"
+                                       preserveRatio="true"/>
+
+                            <VBox fx:id="customerPlaceholder"
+                                  alignment="CENTER"
+                                  spacing="5">
+
+                                <SVGPath styleClass="placeholder-icon"
+                                         content="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v10h14V7H5Zm2 8 3.2-4 2.4 3 1.9-2.4L18 15H7Zm2.5-6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>
+
+                                <Label text="No Image"
+                                       styleClass="placeholder-text"/>
+
+                            </VBox>
+
+                        </StackPane>
+
+                        <Button fx:id="btnBrowseCustomer"
+                                prefHeight="36"
+                                maxWidth="Infinity"
+                                styleClass="outline-button"
+                                onAction="#doBrowseCustomer">
+
+                            <graphic>
+
+                                <HBox alignment="CENTER"
+                                      spacing="6">
+
+                                    <SVGPath styleClass="btn-icon-outline"
+                                             content="M12 3a1 1 0 0 1 1 1v9.6l2.9-2.9a1 1 0 1 1 1.4 1.4l-4.6 4.6a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 1 1 1.4-1.4l2.9 2.9V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
+
+                                    <Label text="Choose Photo"
+                                           styleClass="btn-label-outline"/>
+
+                                </HBox>
+
+                            </graphic>
+
+                        </Button>
+
+                    </VBox>
+
+                    <!-- ================================================= -->
+                    <!-- PAN CARD -->
+                    <!-- ================================================= -->
+
+                    <VBox alignment="TOP_CENTER"
+                          spacing="10"
+                          HBox.hgrow="ALWAYS"
+                          maxWidth="Infinity">
+
+                        <Label text="PAN Card"
+                               styleClass="document-title"/>
+
+                        <StackPane styleClass="image-box"
+                                   maxWidth="Infinity"
+                                   prefHeight="180">
+
+                            <ImageView fx:id="imgPan"
+                                       fitWidth="180"
+                                       fitHeight="145"
+                                       preserveRatio="true"/>
+
+                            <VBox fx:id="panPlaceholder"
+                                  alignment="CENTER"
+                                  spacing="5">
+
+                                <SVGPath styleClass="placeholder-icon"
+                                         content="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v10h14V7H5Zm2 8 3.2-4 2.4 3 1.9-2.4L18 15H7Zm2.5-6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>
+
+                                <Label text="No Image"
+                                       styleClass="placeholder-text"/>
+
+                            </VBox>
+
+                        </StackPane>
+
+                        <Button fx:id="btnBrowsePan"
+                                prefHeight="36"
+                                maxWidth="Infinity"
+                                styleClass="outline-button"
+                                onAction="#doBrowsePan">
+
+                            <graphic>
+
+                                <HBox alignment="CENTER"
+                                      spacing="6">
+
+                                    <SVGPath styleClass="btn-icon-outline"
+                                             content="M12 3a1 1 0 0 1 1 1v9.6l2.9-2.9a1 1 0 1 1 1.4 1.4l-4.6 4.6a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 1 1 1.4-1.4l2.9 2.9V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
+
+                                    <Label text="Choose PAN"
+                                           styleClass="btn-label-outline"/>
+
+                                </HBox>
+
+                            </graphic>
+
+                        </Button>
+
+                    </VBox>
+
+                    <!-- ================================================= -->
+                    <!-- AADHAAR CARD -->
+                    <!-- ================================================= -->
+
+                    <VBox alignment="TOP_CENTER"
+                          spacing="10"
+                          HBox.hgrow="ALWAYS"
+                          maxWidth="Infinity">
+
+                        <Label text="Aadhaar Card"
+                               styleClass="document-title"/>
+
+                        <StackPane styleClass="image-box"
+                                   maxWidth="Infinity"
+                                   prefHeight="180">
+
+                            <ImageView fx:id="imgAadhaar"
+                                       fitWidth="180"
+                                       fitHeight="145"
+                                       preserveRatio="true"/>
+
+                            <VBox fx:id="aadhaarPlaceholder"
+                                  alignment="CENTER"
+                                  spacing="5">
+
+                                <SVGPath styleClass="placeholder-icon"
+                                         content="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v10h14V7H5Zm2 8 3.2-4 2.4 3 1.9-2.4L18 15H7Zm2.5-6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>
+
+                                <Label text="No Image"
+                                       styleClass="placeholder-text"/>
+
+                            </VBox>
+
+                        </StackPane>
+
+                        <Button fx:id="btnBrowseAadhaar"
+                                prefHeight="36"
+                                maxWidth="Infinity"
+                                styleClass="outline-button"
+                                onAction="#doBrowseAadhaar">
+
+                            <graphic>
+
+                                <HBox alignment="CENTER"
+                                      spacing="6">
+
+                                    <SVGPath styleClass="btn-icon-outline"
+                                             content="M12 3a1 1 0 0 1 1 1v9.6l2.9-2.9a1 1 0 1 1 1.4 1.4l-4.6 4.6a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 1 1 1.4-1.4l2.9 2.9V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
+
+                                    <Label text="Choose Aadhaar"
+                                           styleClass="btn-label-outline"/>
+
+                                </HBox>
+
+                            </graphic>
+
+                        </Button>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+            <!-- ========================================================= -->
+            <!-- ACTION BUTTONS -->
+            <!-- ========================================================= -->
+
+            <HBox alignment="CENTER_RIGHT"
+                  spacing="12">
+
+                <padding>
+                    <Insets top="10"
+                            right="0"
+                            bottom="0"
+                            left="0"/>
+                </padding>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- CLEAR -->
+
+                <Button fx:id="btnClear"
+                        prefWidth="125"
+                        prefHeight="40"
+                        styleClass="outline-button"
+                        onAction="#doClear">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <SVGPath styleClass="btn-icon-outline"
+                                     content="M12 5a7 7 0 1 0 6.32 4H16.5a5 5 0 1 1-1.36-4.9L13 6.24V5h5v5l-1.83-1.83A7 7 0 0 0 12 5Z"/>
+
+                            <Label text="Clear"
+                                   styleClass="btn-label-outline"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+                <!-- DELETE -->
+
+                <Button fx:id="btnDelete"
+                        prefWidth="125"
+                        prefHeight="40"
+                        styleClass="delete-button"
+                        onAction="#doDelete">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <SVGPath styleClass="btn-icon-light"
+                                     content="M9 3a1 1 0 0 0-1 1v1H4.5a1 1 0 1 0 0 2H5v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7h.5a1 1 0 1 0 0-2H16V4a1 1 0 0 0-1-1H9Zm1 2h4v0h-4v0ZM7 7h10v12H7V7Zm3 2a1 1 0 0 0-1 1v6a1 1 0 1 0 2 0v-6a1 1 0 0 0-1-1Zm4 0a1 1 0 0 0-1 1v6a1 1 0 1 0 2 0v-6a1 1 0 0 0-1-1Z"/>
+
+                            <Label text="Delete"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+                <!-- UPDATE -->
+
+                <Button fx:id="btnUpdate"
+                        prefWidth="125"
+                        prefHeight="40"
+                        styleClass="update-button"
+                        onAction="#doUpdate">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <SVGPath styleClass="btn-icon-light"
+                                     content="M4 20h4.2L18.8 9.4a1.5 1.5 0 0 0 0-2.1l-2.1-2.1a1.5 1.5 0 0 0-2.1 0L4 15.8V20Zm2-3.6 8.9-8.9 1.6 1.6L7.6 18H6v-1.6Z"/>
+
+                            <Label text="Update"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+                <!-- SAVE -->
+
+                <Button fx:id="btnSave"
+                        prefWidth="130"
+                        prefHeight="40"
+                        styleClass="primary-button"
+                        onAction="#doSave">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <SVGPath styleClass="btn-icon-light"
+                                     content="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm10 2H7v4h8V5Zm-8 8v6h10v-6H7Z"/>
+
+                            <Label text="Save"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+            </HBox>
+
+        </VBox>
+
+        </content>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

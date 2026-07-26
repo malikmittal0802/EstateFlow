@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controller.PropertyMasterController"
+            stylesheets="@../css/style.css"
+            styleClass="root-pane">
+    <fx:define>
+
+        <ToggleGroup fx:id="grpPropertyType"/>
+
+        <ToggleGroup fx:id="grpConstructionType"/>
+
+    </fx:define>
+
+    <!-- ================= HEADER ================= -->
+
+    <top>
+
+        <VBox>
+
+            <HBox alignment="CENTER"
+                  prefHeight="58"
+                  styleClass="header-pane">
+
+                <padding>
+                    <Insets top="0"
+                            right="30"
+                            bottom="0"
+                            left="20"/>
+                </padding>
+
+                <!-- BACK -->
+
+                <Button onAction="#doBack"
+                        styleClass="header-back-button">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <SVGPath
+                                    styleClass="btn-icon-light"
+                                    content="M15 5L8 12L15 19"/>
+
+                            <Label text="Back"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Property Master"
+                       styleClass="header-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Region prefWidth="90"/>
+
+            </HBox>
+
+            <Region styleClass="brass-rule"/>
+
+        </VBox>
+
+    </top>
+
+    <!-- ================= BODY ================= -->
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="false"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    pannable="true"
+                    styleClass="main-scroll">
+
+            <content>
+
+                <HBox spacing="18"
+                      styleClass="main-container">
+
+                    <padding>
+                        <Insets top="15"
+                                right="25"
+                                bottom="15"
+                                left="15"/>
+                    </padding>
+
+                    <!-- ================= PHOTO PANEL ================= -->
+
+                    <VBox spacing="14"
+                          prefWidth="245"
+                          minWidth="245"
+                          maxWidth="245"
+                          styleClass="card">
+
+                        <Label text="PROPERTY PHOTOS"
+                               styleClass="card-title"/>
+
+                        <!-- PHOTO 1 -->
+
+                        <VBox spacing="8"
+                              alignment="CENTER">
+
+                            <Label text="Primary Image"
+                                   styleClass="document-title"/>
+
+                            <StackPane prefHeight="150"
+                                       prefWidth="185"
+                                       styleClass="image-box">
+
+                                <ImageView fx:id="imgPropertyPic1"
+                                           fitWidth="170"
+                                           fitHeight="135"
+                                           preserveRatio="true"/>
+
+                                <VBox fx:id="propertyPic1Placeholder"
+                                      alignment="CENTER"
+                                      spacing="6">
+
+                                    <SVGPath
+                                            styleClass="placeholder-icon"
+                                            content="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/>
+
+                                    <Label text="No Image"
+                                           styleClass="placeholder-text"/>
+
+                                </VBox>
+
+                            </StackPane>
+
+                            <Button fx:id="btnBrowsePropertyPic1"
+                                    prefWidth="170"
+                                    prefHeight="36"
+                                    styleClass="outline-button"
+                                    onAction="#doBrowsePropertyPic1">
+
+                                <graphic>
+
+                                    <HBox alignment="CENTER"
+                                          spacing="6">
+
+                                        <SVGPath
+                                                styleClass="btn-icon-outline"
+                                                content="M12 5v10M7 10l5-5 5 5"/>
+
+                                        <Label text="Choose Image"
+                                               styleClass="btn-label-outline"/>
+
+                                    </HBox>
+
+                                </graphic>
+
+                            </Button>
+
+                        </VBox>
+
+                        <Separator/>
+
+                        <!-- PHOTO 2 -->
+
+                        <VBox spacing="8"
+                              alignment="CENTER">
+
+                            <Label text="Additional Image"
+                                   styleClass="document-title"/>
+
+                            <StackPane prefHeight="150"
+                                       prefWidth="185"
+                                       styleClass="image-box">
+
+                                <ImageView fx:id="imgPropertyPic2"
+                                           fitWidth="170"
+                                           fitHeight="135"
+                                           preserveRatio="true"/>
+
+                                <VBox fx:id="propertyPic2Placeholder"
+                                      alignment="CENTER"
+                                      spacing="6">
+
+                                    <SVGPath
+                                            styleClass="placeholder-icon"
+                                            content="M4 5h16v14H4z"/>
+
+                                    <Label text="Optional"
+                                           styleClass="placeholder-text"/>
+
+                                </VBox>
+
+                            </StackPane>
+
+                            <Button fx:id="btnBrowsePropertyPic2"
+                                    prefWidth="170"
+                                    prefHeight="36"
+                                    styleClass="outline-button"
+                                    onAction="#doBrowsePropertyPic2">
+
+                                <graphic>
+
+                                    <HBox alignment="CENTER"
+                                          spacing="6">
+
+                                        <SVGPath
+                                                styleClass="btn-icon-outline"
+                                                content="M12 5v10M7 10l5-5 5 5"/>
+
+                                        <Label text="Choose Image"
+                                               styleClass="btn-label-outline"/>
+
+                                    </HBox>
+
+                                </graphic>
+
+                            </Button>
+
+                        </VBox>
+
+                        <Separator/>
+
+                        <!-- PHOTO 3 -->
+
+                        <VBox spacing="8"
+                              alignment="CENTER">
+
+                            <Label text="Additional Image"
+                                   styleClass="document-title"/>
+
+                            <StackPane prefHeight="150"
+                                       prefWidth="185"
+                                       styleClass="image-box">
+
+                                <ImageView fx:id="imgPropertyPic3"
+                                           fitWidth="170"
+                                           fitHeight="135"
+                                           preserveRatio="true"/>
+
+                                <VBox fx:id="propertyPic3Placeholder"
+                                      alignment="CENTER"
+                                      spacing="6">
+
+                                    <SVGPath
+                                            styleClass="placeholder-icon"
+                                            content="M4 5h16v14H4z"/>
+
+                                    <Label text="Optional"
+                                           styleClass="placeholder-text"/>
+
+                                </VBox>
+
+                            </StackPane>
+
+                            <Button fx:id="btnBrowsePropertyPic3"
+                                    prefWidth="170"
+                                    prefHeight="36"
+                                    styleClass="outline-button"
+                                    onAction="#doBrowsePropertyPic3">
+
+                                <graphic>
+
+                                    <HBox alignment="CENTER"
+                                          spacing="6">
+
+                                        <SVGPath
+                                                styleClass="btn-icon-outline"
+                                                content="M12 5v10M7 10l5-5 5 5"/>
+
+                                        <Label text="Choose Image"
+                                               styleClass="btn-label-outline"/>
+
+                                    </HBox>
+
+                                </graphic>
+
+                            </Button>
+
+                        </VBox>
+
+                    </VBox>
+
+                    <!-- ================= FORM STARTS ================= -->
+
+                    <VBox spacing="14"
+                          HBox.hgrow="ALWAYS">
+                        <!-- ================= CUSTOMER & PROPERTY LOOKUP ================= -->
+
+                        <HBox spacing="14">
+
+                            <!-- MOBILE NUMBER -->
+
+                            <VBox spacing="8"
+                                  prefWidth="420"
+                                  styleClass="card">
+
+                                <Label text="CUSTOMER"
+                                       styleClass="card-title"/>
+
+                                <HBox spacing="10"
+                                      alignment="CENTER_LEFT">
+
+                                    <TextField fx:id="txtMobile"
+                                               promptText="Enter customer's mobile number"
+                                               prefHeight="38"
+                                               HBox.hgrow="ALWAYS"
+                                               styleClass="input-field"/>
+
+                                    <Button fx:id="btnFetch"
+                                            prefWidth="120"
+                                            prefHeight="38"
+                                            styleClass="primary-button"
+                                            onAction="#doFetch">
+
+                                        <graphic>
+
+                                            <HBox alignment="CENTER"
+                                                  spacing="7">
+
+                                                <SVGPath
+                                                        styleClass="btn-icon-light"
+                                                        content="M10.5 3a7.5 7.5 0 1 0 4.65 13.4l4.72 4.73a1 1 0 0 0 1.42-1.42l-4.73-4.72A7.5 7.5 0 0 0 10.5 3Zm-5.5 7.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"/>
+
+                                                <Label text="Fetch"
+                                                       styleClass="btn-label-light"/>
+
+                                            </HBox>
+
+                                        </graphic>
+
+                                    </Button>
+
+                                </HBox>
+
+                            </VBox>
+
+                            <!-- PROPERTY LIST -->
+
+                            <VBox spacing="8"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="card">
+
+                                <Label text="LISTED PROPERTIES"
+                                       styleClass="card-title"/>
+
+                                <ComboBox fx:id="cmbListedProperties"
+                                          prefHeight="38"
+                                          maxWidth="Infinity"
+                                          promptText="Select Property"
+                                          styleClass="input-field"/>
+
+                            </VBox>
+
+                        </HBox>
+
+                        <!-- ================= LOCATION DETAILS ================= -->
+
+                        <VBox spacing="14"
+                              styleClass="card">
+
+                            <Label text="PROPERTY LOCATION"
+                                   styleClass="card-title"/>
+
+                            <GridPane hgap="25"
+                                      vgap="14">
+
+                                <columnConstraints>
+
+                                    <ColumnConstraints percentWidth="50"/>
+
+                                    <ColumnConstraints percentWidth="25"/>
+
+                                    <ColumnConstraints percentWidth="25"/>
+
+                                </columnConstraints>
+
+                                <!-- LOCATION -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="0"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Location / Address"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtLocation"
+                                               prefHeight="38"
+                                               promptText="Enter complete property location"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                                <!-- AREA -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="1"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Area"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtArea"
+                                               prefHeight="38"
+                                               promptText="Area / Locality"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                                <!-- CITY -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="2"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="City"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtCity"
+                                               prefHeight="38"
+                                               promptText="City"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                            </GridPane>
+
+                        </VBox>
+
+                        <!-- ================= PROPERTY DIMENSIONS ================= -->
+
+                        <VBox spacing="14"
+                              styleClass="card">
+
+                            <Label text="PROPERTY DIMENSIONS"
+                                   styleClass="card-title"/>
+
+                            <GridPane hgap="18"
+                                      vgap="14">
+
+                                <columnConstraints>
+
+                                    <ColumnConstraints percentWidth="16.6"/>
+
+                                    <ColumnConstraints percentWidth="16.6"/>
+
+                                    <ColumnConstraints percentWidth="16.6"/>
+
+                                    <ColumnConstraints percentWidth="16.6"/>
+
+                                    <ColumnConstraints percentWidth="16.6"/>
+
+                                    <ColumnConstraints percentWidth="16.6"/>
+
+                                </columnConstraints>
+                                <!-- SIZE -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="0"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Size"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtSize"
+                                               prefHeight="38"
+                                               promptText="Sq. Yards"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                                <!-- FRONT -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="1"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Front"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtFront"
+                                               prefHeight="38"
+                                               promptText="Feet"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                                <!-- REAR -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="2"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Rear"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtRear"
+                                               prefHeight="38"
+                                               promptText="Feet"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                                <!-- LEFT -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="3"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Left"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtLeft"
+                                               prefHeight="38"
+                                               promptText="Feet"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                                <!-- RIGHT -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="4"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Right"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtRight"
+                                               prefHeight="38"
+                                               promptText="Feet"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                                <!-- FACING -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="5"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Facing"
+                                           styleClass="field-label"/>
+
+                                    <ComboBox fx:id="cmbFacing"
+                                              prefHeight="38"
+                                              maxWidth="Infinity"
+                                              promptText="Select Facing"
+                                              styleClass="input-field"/>
+
+                                </VBox>
+
+                            </GridPane>
+
+                        </VBox>
+
+                        <!-- ================= PROPERTY DETAILS ================= -->
+
+                        <VBox spacing="14"
+                              styleClass="card">
+
+                            <Label text="PROPERTY DETAILS"
+                                   styleClass="card-title"/>
+
+                            <GridPane hgap="28"
+                                      vgap="18">
+
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="33.33"/>
+                                    <ColumnConstraints percentWidth="33.33"/>
+                                    <ColumnConstraints percentWidth="33.33"/>
+                                </columnConstraints>
+
+                                <!-- PROPERTY TYPE -->
+
+                                <VBox spacing="8"
+                                      GridPane.columnIndex="0">
+
+                                    <Label text="Property Type"
+                                           styleClass="field-label"/>
+
+                                    <HBox spacing="18"
+                                          alignment="CENTER_LEFT">
+
+                                        <RadioButton fx:id="radResidential"
+                                                     text="Residential"
+                                                     toggleGroup="$grpPropertyType"
+                                                     styleClass="theme-radio"/>
+
+                                        <RadioButton fx:id="radCommercial"
+                                                     text="Commercial"
+                                                     toggleGroup="$grpPropertyType"
+                                                     styleClass="theme-radio"/>
+
+                                        <RadioButton fx:id="radAgricultural"
+                                                     text="Agricultural"
+                                                     toggleGroup="$grpPropertyType"
+                                                     styleClass="theme-radio"/>
+
+
+                                    </HBox>
+
+                                </VBox>
+
+                                <!-- CONSTRUCTION TYPE -->
+
+                                <VBox spacing="8"
+                                      GridPane.columnIndex="1">
+
+                                    <Label text="Construction Type"
+                                           styleClass="field-label"/>
+
+                                    <HBox spacing="20"
+                                          alignment="CENTER_LEFT">
+
+                                        <RadioButton fx:id="radPlot"
+                                                     text="Plot"
+                                                     toggleGroup="$grpConstructionType"
+                                                     styleClass="theme-radio"/>
+
+                                        <RadioButton fx:id="radConstructed"
+                                                     text="Constructed"
+                                                     toggleGroup="$grpConstructionType"
+                                                     styleClass="theme-radio"/>
+
+                                    </HBox>
+
+                                </VBox>
+
+                                <!-- APPROVED BY -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="2">
+
+                                    <Label text="Approved By"
+                                           styleClass="field-label"/>
+
+                                    <ComboBox fx:id="cmbApprovedBy"
+                                              prefHeight="38"
+                                              maxWidth="Infinity"
+                                              promptText="Select Authority"
+                                              styleClass="input-field"/>
+
+                                </VBox>
+
+                            </GridPane>
+
+                        </VBox>
+
+                        <!-- ================= PRICING ================= -->
+
+                        <VBox spacing="14"
+                              styleClass="card">
+
+                            <Label text="PRICE &amp; OTHER INFORMATION"
+                                   styleClass="card-title"/>
+
+                            <GridPane hgap="25"
+                                      vgap="14">
+
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="35"/>
+                                    <ColumnConstraints percentWidth="65"/>
+                                </columnConstraints>
+                                <!-- EXPECTED PRICE -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="0"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Expected Price"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="txtPrice"
+                                               prefHeight="38"
+                                               promptText="Enter expected selling price"
+                                               styleClass="input-field"/>
+
+                                </VBox>
+
+                                <!-- OTHER INFORMATION -->
+
+                                <VBox spacing="6"
+                                      GridPane.columnIndex="1"
+                                      GridPane.rowIndex="0">
+
+                                    <Label text="Other Information"
+                                           styleClass="field-label"/>
+
+                                    <TextArea fx:id="txtOtherInfo"
+                                              prefRowCount="5"
+                                              wrapText="true"
+                                              promptText="Any additional details about the property..."
+                                              styleClass="text-area"/>
+
+                                </VBox>
+
+                            </GridPane>
+
+                        </VBox>
+
+                        <!-- ================= ACTION BUTTONS ================= -->
+
+                        <HBox alignment="CENTER_RIGHT"
+                              spacing="12">
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Button fx:id="btnListNow"
+                                    prefWidth="145"
+                                    prefHeight="42"
+                                    styleClass="primary-button"
+                                    onAction="#doListNow">
+
+                                <graphic>
+
+                                    <HBox alignment="CENTER"
+                                          spacing="7">
+
+                                        <SVGPath
+                                                styleClass="btn-icon-light"
+                                                content="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm10 2H7v4h8V5Zm-8 8v6h10v-6H7Z"/>
+
+                                        <Label text="List Now"
+                                               styleClass="btn-label-light"/>
+
+                                    </HBox>
+
+                                </graphic>
+
+                            </Button>
+
+                            <Button fx:id="btnUpdateDetails"
+                                    prefWidth="145"
+                                    prefHeight="42"
+                                    styleClass="update-button"
+                                    onAction="#doUpdateDetails">
+
+                                <graphic>
+
+                                    <HBox alignment="CENTER"
+                                          spacing="7">
+
+                                        <SVGPath
+                                                styleClass="btn-icon-light"
+                                                content="M4 20h4.2L18.8 9.4a1.5 1.5 0 0 0 0-2.1l-2.1-2.1a1.5 1.5 0 0 0-2.1 0L4 15.8V20Zm2-3.6 8.9-8.9 1.6 1.6L7.6 18H6v-1.6Z"/>
+
+                                        <Label text="Update"
+                                               styleClass="btn-label-light"/>
+
+                                    </HBox>
+
+                                </graphic>
+
+                            </Button>
+
+                            <Button fx:id="btnRemoveListing"
+                                    prefWidth="145"
+                                    prefHeight="42"
+                                    styleClass="delete-button"
+                                    onAction="#doRemoveListing">
+
+                                <graphic>
+
+                                    <HBox alignment="CENTER"
+                                          spacing="7">
+
+                                        <SVGPath
+                                                styleClass="btn-icon-light"
+                                                content="M6 7h12l-1 13H7L6 7Zm3-3h6l1 2H8l1-2Z"/>
+
+                                        <Label text="Remove"
+                                               styleClass="btn-label-light"/>
+
+                                    </HBox>
+
+                                </graphic>
+
+                            </Button>
+
+                            <Button fx:id="btnClearProperty"
+                                    prefWidth="145"
+                                    prefHeight="42"
+                                    styleClass="outline-button"
+                                    onAction="#doClearProperty">
+
+                                <graphic>
+
+                                    <HBox alignment="CENTER"
+                                          spacing="7">
+
+                                        <SVGPath
+                                                styleClass="btn-icon-outline"
+                                                content="M12 5a7 7 0 1 0 6.32 4H16.5a5 5 0 1 1-1.36-4.9L13 6.24V5h5v5l-1.83-1.83A7 7 0 0 0 12 5Z"/>
+
+                                        <Label text="Clear"
+                                               styleClass="btn-label-outline"/>
+
+                                    </HBox>
+
+                                </graphic>
+
+                            </Button>
+
+                        </HBox>
+
+                    </VBox>
+
+                </HBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </center>
+</BorderPane>

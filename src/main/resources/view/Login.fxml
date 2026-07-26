@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controller.LoginController"
+      stylesheets="@../css/style.css"
+      styleClass="login-root"
+      prefWidth="1100"
+      prefHeight="650">
+
+    <!-- ================= LEFT: BRAND PANEL ================= -->
+
+    <StackPane prefWidth="460" minWidth="460" styleClass="login-brand-panel">
+
+        <!-- decorative glow accents -->
+        <Region styleClass="login-glow-large"
+                StackPane.alignment="TOP_LEFT"
+                translateX="-140" translateY="-120"/>
+
+        <Region styleClass="login-glow-small"
+                StackPane.alignment="BOTTOM_RIGHT"
+                translateX="90" translateY="70"/>
+
+        <VBox alignment="CENTER" spacing="26">
+
+            <StackPane styleClass="login-logo-badge">
+                <Region styleClass="login-logo-ring"/>
+                <SVGPath styleClass="login-logo-icon"
+                         content="M12 2 2 9.5V21a1 1 0 0 0 1 1h6v-8h6v8h6a1 1 0 0 0 1-1V9.5L12 2Z"/>
+            </StackPane>
+
+            <VBox alignment="CENTER" spacing="6">
+                <Label text="EstateFlow" styleClass="login-brand-title"/>
+                <Label text="Your Trusted Real Estate Assistant" styleClass="login-brand-tagline"/>
+            </VBox>
+
+            <Region styleClass="login-divider" prefWidth="70"/>
+
+            <HBox alignment="CENTER" spacing="10">
+                <Label text="CUSTOMERS" styleClass="login-feature-tag"/>
+                <Label text="•" styleClass="login-feature-dot"/>
+                <Label text="PROPERTIES" styleClass="login-feature-tag"/>
+                <Label text="•" styleClass="login-feature-dot"/>
+                <Label text="DEALS" styleClass="login-feature-tag"/>
+                <Label text="•" styleClass="login-feature-dot"/>
+                <Label text="ANALYTICS" styleClass="login-feature-tag"/>
+            </HBox>
+
+        </VBox>
+
+        <Label text="© EstateFlow — Authorized personnel only"
+               styleClass="login-brand-footer"
+               StackPane.alignment="BOTTOM_CENTER">
+            <StackPane.margin>
+                <Insets bottom="28"/>
+            </StackPane.margin>
+        </Label>
+
+    </StackPane>
+
+    <!-- ================= SEAM ACCENT ================= -->
+
+    <Region styleClass="login-seam" prefWidth="2" maxWidth="2"/>
+
+    <!-- ================= RIGHT: LOGIN FORM ================= -->
+
+    <StackPane HBox.hgrow="ALWAYS"
+               alignment="CENTER"
+               styleClass="login-form-panel">
+
+        <Label text="EF" styleClass="login-monogram"
+               StackPane.alignment="TOP_RIGHT"/>
+
+        <VBox spacing="20"
+              prefWidth="450"
+              prefHeight="400"
+              maxWidth="450"
+              maxHeight="400"
+              styleClass="login-card">
+
+            <VBox spacing="5">
+                <Label text="Welcome Back" styleClass="login-heading"/>
+                <Label text="Sign in to continue to your dashboard" styleClass="login-subheading"/>
+            </VBox>
+
+            <!-- ================= USERNAME ================= -->
+
+            <VBox spacing="7">
+                <Label text="Username" styleClass="field-label"/>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <StackPane styleClass="login-icon-badge">
+                        <SVGPath styleClass="login-icon"
+                                 content="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1c0-2.8-3.6-5-8-5Z"/>
+                    </StackPane>
+                    <TextField fx:id="txtUsername"
+                               promptText="Enter your username"
+                               prefHeight="42"
+                               HBox.hgrow="ALWAYS"
+                               styleClass="input-field, login-input"/>
+                </HBox>
+            </VBox>
+
+            <!-- ================= PASSWORD ================= -->
+
+            <VBox spacing="7">
+                <Label text="Passcode" styleClass="field-label"/>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <StackPane styleClass="login-icon-badge">
+                        <SVGPath styleClass="login-icon"
+                                 content="M12 2a4 4 0 0 0-4 4v3H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a4 4 0 0 0-4-4Zm-2 7V6a2 2 0 1 1 4 0v3h-4Zm2 4a1.6 1.6 0 0 1 1 2.9V18a1 1 0 1 1-2 0v-2.1A1.6 1.6 0 0 1 12 13Z"/>
+                    </StackPane>
+                    <PasswordField fx:id="txtPassword"
+                                   promptText="Enter your passcode"
+                                   prefHeight="42"
+                                   HBox.hgrow="ALWAYS"
+                                   styleClass="input-field, login-input"/>
+                </HBox>
+            </VBox>
+
+
+
+            <!-- ================= ENTER BUTTON ================= -->
+
+            <Button fx:id="btnEnter"
+                    maxWidth="Infinity"
+                    prefHeight="54"
+                    styleClass="login-button"
+                    onAction="#doLogin">
+                <graphic>
+                    <HBox alignment="CENTER" spacing="8">
+                        <Label text="Login in" styleClass="btn-label-light"/>
+                        <SVGPath styleClass="btn-icon-light"
+                                 content="M13 5a1 1 0 0 1 1.7-.7l6 6a1 1 0 0 1 0 1.4l-6 6A1 1 0 0 1 13 17v-3H4a1 1 0 1 1 0-2h9V5Z"/>
+                    </HBox>
+                </graphic>
+            </Button>
+
+        </VBox>
+
+    </StackPane>
+
+</HBox>

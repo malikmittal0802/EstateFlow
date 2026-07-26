@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="Controller.PropertyViewController"
+        styleClass="root-pane"
+        stylesheets="@../css/style.css">
+
+    <!-- ====================================================== -->
+    <!-- HEADER -->
+    <!-- ====================================================== -->
+
+    <top>
+
+        <VBox>
+
+            <HBox alignment="CENTER"
+                  prefHeight="62"
+                  styleClass="header-pane">
+
+                <padding>
+                    <Insets top="0"
+                            right="28"
+                            bottom="0"
+                            left="28"/>
+                </padding>
+
+                <!-- Back -->
+
+                <Button fx:id="btnBack"
+                        onAction="#doBack"
+                        styleClass="header-back-button">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <SVGPath
+                                    styleClass="btn-icon-light"
+                                    content="M15 5L8 12L15 19"/>
+
+                            <Label
+                                    text="Back"
+                                    styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Browse Properties"
+                       styleClass="header-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Invisible spacer -->
+
+                <Region prefWidth="92"/>
+
+            </HBox>
+
+            <Region styleClass="brass-rule"/>
+
+        </VBox>
+
+    </top>
+
+    <!-- ====================================================== -->
+    <!-- CENTER -->
+    <!-- ====================================================== -->
+
+    <center>
+
+        <VBox spacing="18"
+              styleClass="main-container"
+              fillWidth="true">
+
+            <padding>
+
+                <Insets top="20"
+                        left="28"
+                        right="28"
+                        bottom="20"/>
+
+            </padding>
+
+            <!-- ====================================================== -->
+            <!-- PROPERTY FILTERS -->
+            <!-- ====================================================== -->
+
+            <VBox spacing="18"
+                  styleClass="card">
+
+                <Label text="PROPERTY FILTERS"
+                       styleClass="card-title"/>
+
+                <GridPane hgap="20"
+                          vgap="16">
+
+                    <columnConstraints>
+
+                        <ColumnConstraints percentWidth="33.33"/>
+
+                        <ColumnConstraints percentWidth="33.33"/>
+
+                        <ColumnConstraints percentWidth="33.33"/>
+
+                    </columnConstraints>
+
+                    <rowConstraints>
+
+                        <RowConstraints/>
+
+                        <RowConstraints/>
+
+                        <RowConstraints/>
+
+                    </rowConstraints>
+                    <!-- ====================================================== -->
+                    <!-- ROW 1 -->
+                    <!-- ====================================================== -->
+
+                    <!-- Property Type -->
+
+                    <VBox spacing="6"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Property Type"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="cmbPropertyType"
+                                  prefHeight="40"
+                                  maxWidth="Infinity"
+                                  promptText="Any Property Type"
+                                  styleClass="input-field"/>
+
+                    </VBox>
+
+                    <!-- Construction Type -->
+
+                    <VBox spacing="6"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Construction Type"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="cmbConstructionType"
+                                  prefHeight="40"
+                                  maxWidth="Infinity"
+                                  promptText="Any Construction"
+                                  styleClass="input-field"/>
+
+                    </VBox>
+
+                    <!-- City -->
+
+                    <VBox spacing="6"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="0">
+
+                        <Label text="City"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="cmbCity"
+                                  prefHeight="40"
+                                  maxWidth="Infinity"
+                                  promptText="Any City"
+                                  styleClass="input-field"
+                                  onAction="#showArea"/>
+
+                    </VBox>
+
+                    <!-- ====================================================== -->
+                    <!-- ROW 2 -->
+                    <!-- ====================================================== -->
+
+                    <!-- Area -->
+
+                    <VBox spacing="6"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Area"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="cmbArea"
+                                  prefHeight="40"
+                                  maxWidth="Infinity"
+                                  promptText="Any Area"
+                                  styleClass="input-field"/>
+
+                    </VBox>
+
+                    <!-- Status -->
+
+                    <VBox spacing="6"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Status"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="cmbStatus"
+                                  prefHeight="40"
+                                  maxWidth="Infinity"
+                                  promptText="Any Status"
+                                  styleClass="input-field"/>
+
+                    </VBox>
+
+                    <!-- Price Range -->
+
+                    <VBox spacing="6"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Price Range"
+                               styleClass="field-label"/>
+
+                        <HBox spacing="10"
+                              alignment="CENTER_LEFT">
+
+                            <TextField fx:id="txtMinRange"
+                                       prefHeight="40"
+                                       promptText="Min Price"
+                                       styleClass="input-field"
+                                       HBox.hgrow="ALWAYS"/>
+
+                            <Label text="-"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="txtMaxRange"
+                                       prefHeight="40"
+                                       promptText="Max Price"
+                                       styleClass="input-field"
+                                       HBox.hgrow="ALWAYS"/>
+
+                        </HBox>
+
+                    </VBox>
+
+                </GridPane>
+
+                <!-- ====================================================== -->
+                <!-- ACTION BUTTONS -->
+                <!-- ====================================================== -->
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="14">
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="btnClearFilters"
+                            text="Clear Filters"
+                            prefWidth="170"
+                            prefHeight="42"
+                            styleClass="outline-button"
+                            onAction="#doClearFilters"/>
+
+                    <Button fx:id="btnShowProperties"
+                            prefWidth="200"
+                            prefHeight="42"
+                            styleClass="primary-button"
+                            onAction="#doShowProperties">
+
+                        <graphic>
+
+                            <HBox alignment="CENTER"
+                                  spacing="8">
+
+                                <SVGPath
+                                        styleClass="btn-icon-light"
+                                        content="M10.5 3a7.5 7.5 0 1 0 4.65 13.4l4.72 4.73a1 1 0 0 0 1.42-1.42l-4.73-4.72A7.5 7.5 0 0 0 10.5 3Zm-5.5 7.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"/>
+
+                                <Label text="Show Properties"
+                                       styleClass="btn-label-light"/>
+
+                            </HBox>
+
+                        </graphic>
+
+                    </Button>
+
+                </HBox>
+
+            </VBox>
+            <!-- ====================================================== -->
+            <!-- PROPERTY LIST -->
+            <!-- ====================================================== -->
+
+            <VBox spacing="14"
+                  styleClass="card"
+                  VBox.vgrow="ALWAYS">
+
+                <!-- ================= HEADER ================= -->
+
+                <HBox alignment="CENTER_LEFT"
+                      spacing="12">
+
+                    <Label text="PROPERTY LIST"
+                           styleClass="card-title"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <!-- Export Excel -->
+
+                    <Button fx:id="btnExportExcel"
+                            prefWidth="170"
+                            prefHeight="40"
+                            styleClass="save-button"
+                            onAction="#doExportExcel">
+
+                        <graphic>
+
+                            <HBox alignment="CENTER"
+                                  spacing="8">
+
+                                <SVGPath
+                                        styleClass="btn-icon-light"
+                                        content="M5 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2.2 4 1.7 2.7L10.6 7h1.6l-2.1 3.4 2.2 3.6h-1.6l-1.8-2.8-1.8 2.8H5.5l2.2-3.6L5.6 7h1.6Z"/>
+
+                                <Label text="Export Excel"
+                                       styleClass="btn-label-light"/>
+
+                            </HBox>
+
+                        </graphic>
+
+                    </Button>
+
+                    <!-- Generate PDF -->
+
+                    <Button fx:id="btnGeneratePdf"
+                            prefWidth="185"
+                            prefHeight="40"
+                            styleClass="update-button"
+                            onAction="#doGeneratePdf">
+
+                        <graphic>
+
+                            <HBox alignment="CENTER"
+                                  spacing="8">
+
+                                <SVGPath
+                                        styleClass="btn-icon-light"
+                                        content="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM8 13h1.6c1.1 0 1.9.7 1.9 1.8S10.7 16.6 9.6 16.6H8.9V18H8v-5Zm.9 2.8h.6c.5 0 .8-.3.8-1s-.3-1-.8-1h-.6v2Zm4.1-2.8H15v.9h-1.1v1.1H15v.9h-1.1V18h-.9v-5Zm4.6 0H19v.9h-1.5v1.2H18.7v.9h-1.2V18h-.9v-5Z"/>
+
+                                <Label text="Generate PDF"
+                                       styleClass="btn-label-light"/>
+
+                            </HBox>
+
+                        </graphic>
+
+                    </Button>
+
+                </HBox>
+
+                <!-- ================= TABLE ================= -->
+
+                <TableView fx:id="tblProperties"
+                           prefHeight="2000"
+                           maxWidth="Infinity"/>
+
+            </VBox>
+        </VBox>
+
+</center>
+        </BorderPane>

@@ -1,0 +1,22 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Maven
+target/
+
+# Java
+*.class
+out/
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
+
+# JVM crash logs
+hs_err_pid*.log
+
+# Logs
+*.log

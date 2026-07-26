@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane  styleClass="root-pane" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.DealsViewController">
+    <!-- ================= HEADER ================= -->
+
+    <top>
+
+        <VBox>
+
+            <HBox alignment="CENTER"
+                  prefHeight="62"
+                  styleClass="header-pane">
+
+                <padding>
+                    <Insets top="0"
+                            right="28"
+                            bottom="0"
+                            left="28"/>
+                </padding>
+
+                <!-- Back Button -->
+
+                <Button fx:id="btnBack"
+                        onAction="#doBack"
+                        styleClass="header-back-button">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <SVGPath styleClass="btn-icon-light"
+                                     content="M15 5L8 12L15 19"/>
+
+                            <Label text="Back"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Title -->
+
+                <Label text="View Deals"
+                       styleClass="header-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Invisible Spacer -->
+
+                <Region prefWidth="90"/>
+
+            </HBox>
+
+            <Region styleClass="brass-rule"/>
+
+        </VBox>
+
+    </top>
+
+    <!-- ================= CENTER ================= -->
+
+    <center>
+
+        <VBox spacing="16"
+              styleClass="main-container"
+              fillWidth="true"
+              VBox.vgrow="ALWAYS">
+
+            <padding>
+                <Insets top="18"
+                        right="28"
+                        bottom="18"
+                        left="28"/>
+            </padding>
+
+            <!-- ================= SEARCH CARD ================= -->
+
+            <VBox spacing="15"
+                  styleClass="card">
+
+                <Label text="SEARCH DEALS"
+                       styleClass="card-title"/>
+
+                <HBox alignment="BOTTOM_LEFT"
+                      spacing="20">
+
+                    <!-- Search By -->
+
+                    <VBox spacing="6">
+
+                        <Label text="Search By"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="cmbSearchBy"
+                                  prefWidth="180"
+                                  prefHeight="38"
+                                  promptText="Select Field"
+                                  styleClass="input-field"
+                                  onAction="#changePlaceholder"/>
+
+                    </VBox>
+
+                    <!-- Search Value -->
+
+                    <VBox spacing="6"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Search Value"
+                               styleClass="field-label"/>
+
+                        <TextField fx:id="txtSearchValue"
+                                   prefHeight="38"
+                                   maxWidth="Infinity"
+                                   promptText="Enter search value"
+                                   styleClass="input-field"/>
+
+                    </VBox>
+
+                    <!-- Status -->
+
+                    <VBox spacing="6">
+
+                        <Label text="Status"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="cmbStatus"
+                                  prefWidth="150"
+                                  prefHeight="38"
+                                  promptText="All"
+                                  styleClass="input-field"/>
+
+                    </VBox>
+
+                    <!-- From -->
+
+                    <VBox spacing="6">
+
+                        <Label text="Deal Date From"
+                               styleClass="field-label"/>
+
+                        <DatePicker fx:id="dpDateFrom"
+                                    prefWidth="160"
+                                    prefHeight="38"/>
+
+                    </VBox>
+
+                    <!-- To -->
+
+                    <VBox spacing="6">
+
+                        <Label text="Deal Date To"
+                               styleClass="field-label"/>
+
+                        <DatePicker fx:id="dpDateTo"
+                                    prefWidth="160"
+                                    prefHeight="38"/>
+
+                    </VBox>
+
+                    <!-- Search -->
+
+                    <VBox spacing="6">
+
+                        <Label text=" "
+                               styleClass="field-label"/>
+
+                        <Button fx:id="btnSearchDeals"
+                                prefWidth="150"
+                                prefHeight="38"
+                                styleClass="primary-button"
+                                onAction="#doSearchDeals">
+
+                            <graphic>
+
+                                <HBox alignment="CENTER"
+                                      spacing="7">
+
+                                    <SVGPath styleClass="btn-icon-light"
+                                             content="M10.5 3a7.5 7.5 0 1 0 4.65 13.4l4.72 4.73a1 1 0 0 0 1.42-1.42l-4.73-4.72A7.5 7.5 0 0 0 10.5 3Zm-5.5 7.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"/>
+
+                                    <Label text="Search"
+                                           styleClass="btn-label-light"/>
+
+                                </HBox>
+
+                            </graphic>
+
+                        </Button>
+
+                    </VBox>
+
+                    <!-- Clear -->
+
+                    <VBox spacing="6">
+
+                        <Label text=""
+                               styleClass="field-label"/>
+
+                        <Button fx:id="btnClearFilters"
+                                prefWidth="145"
+                                prefHeight="38"
+                                styleClass="outline-button"
+                                onAction="#doClearFilters">
+
+                            <graphic>
+                                <HBox alignment="CENTER" spacing="6">
+                                    <Label text="Clear Filters"
+                                           styleClass="btn-label-outline"/>
+                                </HBox>
+                            </graphic>
+
+                        </Button>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+            <!-- ================= DEALS TABLE ================= -->
+
+            <VBox spacing="12"
+                  styleClass="card"
+                  VBox.vgrow="ALWAYS">
+
+                <Label text="DEALS"
+                       styleClass="card-title"/>
+
+                <TableView fx:id="tblDeals"
+                           maxWidth="Infinity"
+                           maxHeight="Infinity"/>
+
+            </VBox>
+
+            <!-- ================= SUMMARY + EXPORT ================= -->
+            <!-- ================= SUMMARY + EXPORT ================= -->
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="25"
+                  minHeight="85"
+                  prefHeight="85"
+                  maxHeight="85"
+                  styleClass="card">
+
+                <!-- Total Deals -->
+
+                <VBox spacing="4">
+
+                    <Label text="TOTAL DEALS"
+                           styleClass="document-title"/>
+
+                    <Label fx:id="lblTotalDeals"
+                           text="0"
+                           styleClass="card-title"/>
+
+                </VBox>
+
+                <Separator orientation="VERTICAL"/>
+
+                <!-- Total Final Amount -->
+
+                <VBox spacing="4">
+
+                    <Label text="TOTAL FINAL AMOUNT"
+                           styleClass="document-title"/>
+
+                    <Label fx:id="lblTotalFinalAmount"
+                           text="₹0"
+                           styleClass="card-title"/>
+
+                </VBox>
+
+                <Separator orientation="VERTICAL"/>
+
+                <!-- Total Commission -->
+
+                <VBox spacing="4">
+
+                    <Label text="TOTAL COMMISSION"
+                           styleClass="document-title"/>
+
+                    <Label fx:id="lblTotalCommission"
+                           text="₹0"
+                           styleClass="card-title"/>
+
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Export Label -->
+
+                <Label text="Export"
+                       styleClass="field-label"/>
+
+                <!-- Excel -->
+
+                <Button fx:id="btnExportExcel"
+                        prefWidth="135"
+                        prefHeight="40"
+                        styleClass="save-button"
+                        onAction="#doExportExcel">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <Label text="Excel"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+                <!-- PDF -->
+
+                <Button fx:id="btnExportPdf"
+                        prefWidth="135"
+                        prefHeight="40"
+                        styleClass="update-button"
+                        onAction="#doExportPdf">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="6">
+
+                            <Label text="PDF"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+            </HBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

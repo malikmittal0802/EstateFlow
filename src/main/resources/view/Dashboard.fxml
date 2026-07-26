@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controller.DashboardController"
+            stylesheets="@../css/style.css"
+            styleClass="root-pane">
+
+    <!-- ================= HEADER ================= -->
+
+    <top>
+
+        <VBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  prefHeight="64"
+                  styleClass="header-pane">
+
+                <padding>
+                    <Insets top="0"
+                            right="34"
+                            bottom="0"
+                            left="34"/>
+                </padding>
+
+                <Region styleClass="header-accent"/>
+
+                <VBox spacing="2">
+
+                    <Label text="EstateFlow"
+                           styleClass="header-title"/>
+
+                    <Label text="Your Trusted Real Estate Assistant"
+                           styleClass="dashboard-subtitle"/>
+
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnLogout"
+                        prefWidth="135"
+                        prefHeight="40"
+                        styleClass="delete-button"
+                        onAction="#doLogout">
+
+                    <graphic>
+
+                        <HBox alignment="CENTER"
+                              spacing="7">
+
+                            <SVGPath
+                                    styleClass="btn-icon-light"
+                                    content="M10 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V6H5v12h4v-1a1 1 0 1 1 2 0v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5Zm4.3 3.3a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4-1.4L16.6 13H10a1 1 0 1 1 0-2h6.6l-2.3-2.3a1 1 0 0 1 0-1.4Z"/>
+
+                            <Label text="Logout"
+                                   styleClass="btn-label-light"/>
+
+                        </HBox>
+
+                    </graphic>
+
+                </Button>
+
+            </HBox>
+
+            <Region styleClass="brass-rule"/>
+
+        </VBox>
+
+    </top>
+
+    <!-- ================= CONTENT ================= -->
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    styleClass="main-scroll">
+
+            <content>
+
+                <VBox spacing="24"
+                      styleClass="main-container">
+
+                    <padding>
+                        <Insets top="24"
+                                right="30"
+                                bottom="24"
+                                left="30"/>
+                    </padding>
+
+                    <!-- Dashboard Heading -->
+
+                    <VBox spacing="3">
+
+                        <Label text="Dashboard"
+                               styleClass="dashboard-heading"/>
+
+                        <Label text="Select a module to get started"
+                               styleClass="dashboard-subtitle"/>
+
+                    </VBox>
+
+                    <!-- ================= GRID ================= -->
+
+                    <GridPane hgap="22"
+                              vgap="22">
+
+                        <columnConstraints>
+
+                            <ColumnConstraints percentWidth="25"/>
+
+                            <ColumnConstraints percentWidth="25"/>
+
+                            <ColumnConstraints percentWidth="25"/>
+
+                            <ColumnConstraints percentWidth="25"/>
+
+                        </columnConstraints>
+
+                        <rowConstraints>
+
+                            <RowConstraints prefHeight="250"/>
+
+                            <RowConstraints prefHeight="250"/>
+
+                        </rowConstraints>
+                        <!-- ================= CUSTOMER MASTER ================= -->
+
+                        <VBox GridPane.rowIndex="0"
+                              GridPane.columnIndex="0"
+                              spacing="14"
+                              styleClass="dashboard-card"
+                              onMouseClicked="#openCustomerMaster">
+
+                            <StackPane styleClass="dashboard-icon-badge">
+
+                                <SVGPath styleClass="dashboard-icon"
+                                         content="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1c0-2.8-3.6-5-8-5Z"/>
+
+                            </StackPane>
+
+                            <Label text="Customer Master"
+                                   styleClass="dashboard-card-title"/>
+
+                            <Label text="Register, search and manage customer records."
+                                   wrapText="true"
+                                   styleClass="dashboard-card-desc"/>
+
+                        </VBox>
+
+                        <!-- ================= PROPERTY MASTER ================= -->
+
+                        <VBox GridPane.rowIndex="0"
+                              GridPane.columnIndex="1"
+                              spacing="14"
+                              styleClass="dashboard-card"
+                              onMouseClicked="#openPropertyMaster">
+
+                            <StackPane styleClass="dashboard-icon-badge">
+
+                                <SVGPath styleClass="dashboard-icon"
+                                         content="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5Z"/>
+
+                            </StackPane>
+
+                            <Label text="Property Master"
+                                   styleClass="dashboard-card-title"/>
+
+                            <Label text="Add, update and maintain property listings."
+                                   wrapText="true"
+                                   styleClass="dashboard-card-desc"/>
+
+                        </VBox>
+
+                        <!-- ================= TRANSACTION LEDGER ================= -->
+
+                        <VBox GridPane.rowIndex="0"
+                              GridPane.columnIndex="2"
+                              spacing="14"
+                              styleClass="dashboard-card"
+                              onMouseClicked="#openTransactionLedger">
+
+                            <StackPane styleClass="dashboard-icon-badge">
+
+                                <SVGPath styleClass="dashboard-icon"
+                                         content="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM8 12h8v1.6H8V12Zm0 3.4h8V17H8v-1.6Z"/>
+
+                            </StackPane>
+
+                            <Label text="Transaction Ledger"
+                                   styleClass="dashboard-card-title"/>
+
+                            <Label text="Manage buyer, seller and property transactions."
+                                   wrapText="true"
+                                   styleClass="dashboard-card-desc"/>
+
+                        </VBox>
+
+                        <!-- ================= VIEW CUSTOMERS ================= -->
+
+                        <VBox GridPane.rowIndex="0"
+                              GridPane.columnIndex="3"
+                              spacing="14"
+                              styleClass="dashboard-card"
+                              onMouseClicked="#openViewCustomers">
+
+                            <StackPane styleClass="dashboard-icon-badge">
+
+                                <SVGPath styleClass="dashboard-icon"
+                                         content="M4 5h16a1 1 0 0 1 1 1v3H3V6a1 1 0 0 1 1-1Zm-1 6h18v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-7Zm3 3v2h6v-2H6Z"/>
+
+                            </StackPane>
+
+                            <Label text="View Customers"
+                                   styleClass="dashboard-card-title"/>
+
+                            <Label text="Browse and export all registered customers."
+                                   wrapText="true"
+                                   styleClass="dashboard-card-desc"/>
+
+                        </VBox>
+                        <!-- ================= BROWSE PROPERTIES ================= -->
+
+                        <VBox GridPane.rowIndex="1"
+                              GridPane.columnIndex="0"
+                              spacing="14"
+                              styleClass="dashboard-card"
+                              onMouseClicked="#openPropertyView">
+
+                            <StackPane styleClass="dashboard-icon-badge">
+
+                                <SVGPath styleClass="dashboard-icon"
+                                         content="M10.5 3a7.5 7.5 0 1 0 4.65 13.4l4.72 4.73a1 1 0 0 0 1.42-1.42l-4.73-4.72A7.5 7.5 0 0 0 10.5 3Zm-5.5 7.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"/>
+
+                            </StackPane>
+
+                            <Label text="Browse Properties"
+                                   styleClass="dashboard-card-title"/>
+
+                            <Label text="Search, filter and browse all listed properties."
+                                   wrapText="true"
+                                   styleClass="dashboard-card-desc"/>
+
+                        </VBox>
+
+                        <!-- ================= VIEW DEALS ================= -->
+
+                        <VBox GridPane.rowIndex="1"
+                              GridPane.columnIndex="1"
+                              spacing="14"
+                              styleClass="dashboard-card"
+                              onMouseClicked="#openViewDeals">
+
+                            <StackPane styleClass="dashboard-icon-badge">
+
+                                <SVGPath styleClass="dashboard-icon"
+                                         content="M4 4h16v2H4V4Zm0 5h10v2H4V9Zm0 5h16v2H4v-2Zm0 5h10v2H4v-2Z"/>
+
+                            </StackPane>
+
+                            <Label text="View Deals"
+                                   styleClass="dashboard-card-title"/>
+
+                            <Label text="Search and export finalized transaction records."
+                                   wrapText="true"
+                                   styleClass="dashboard-card-desc"/>
+
+                        </VBox>
+
+                        <!-- ================= ANALYSIS ================= -->
+
+                        <VBox GridPane.rowIndex="1"
+                              GridPane.columnIndex="2"
+                              spacing="14"
+                              styleClass="dashboard-card"
+                              onMouseClicked="#openAnalysis">
+
+                            <StackPane styleClass="dashboard-icon-badge">
+
+                                <SVGPath styleClass="dashboard-icon"
+                                         content="M4 20V10h3v10H4Zm6.5 0V4h3v16h-3ZM17 20V13h3v7h-3Z"/>
+
+                            </StackPane>
+
+                            <Label text="Analysis"
+                                   styleClass="dashboard-card-title"/>
+
+                            <Label text="Charts and business insights across sales and revenue."
+                                   wrapText="true"
+                                   styleClass="dashboard-card-desc"/>
+
+                        </VBox>
+
+                        <!-- ================= DASHBOARD SUMMARY ================= -->
+
+                        <VBox GridPane.rowIndex="1"
+                              GridPane.columnIndex="3"
+                              spacing="16"
+                              styleClass="dashboard-card">
+
+                            <StackPane styleClass="dashboard-icon-badge">
+
+                                <SVGPath styleClass="dashboard-icon"
+                                         content="M5 19h14v2H5v-2Zm1-2V8h3v9H6Zm5 0V4h3v13h-3Zm5 0v-6h3v6h-3Z"/>
+
+                            </StackPane>
+
+                            <Label text="Dashboard Summary"
+                                   styleClass="dashboard-card-title"/>
+
+                            <VBox spacing="10">
+
+                                <HBox alignment="CENTER_LEFT">
+
+                                    <Label text="👤 Total Customers"
+                                           styleClass="dashboard-card-desc"/>
+
+                                    <Region HBox.hgrow="ALWAYS"/>
+
+                                    <Label fx:id="lblTotalCustomers"
+                                           text="0"
+                                           styleClass="dashboard-summary-value"/>
+
+                                </HBox>
+
+                                <Separator/>
+
+                                <HBox alignment="CENTER_LEFT">
+
+                                    <Label text="🏠 Available Properties"
+                                           styleClass="dashboard-card-desc"/>
+
+                                    <Region HBox.hgrow="ALWAYS"/>
+
+                                    <Label fx:id="lblTotalProperties"
+                                           text="0"
+                                           styleClass="dashboard-summary-value"/>
+
+                                </HBox>
+
+                                <Separator/>
+
+                                <HBox alignment="CENTER_LEFT">
+
+                                    <Label text="🤝 Total Deals"
+                                           styleClass="dashboard-card-desc"/>
+
+                                    <Region HBox.hgrow="ALWAYS"/>
+
+                                    <Label fx:id="lblTotalDeals"
+                                           text="0"
+                                           styleClass="dashboard-summary-value"/>
+
+                                </HBox>
+
+                            </VBox>
+
+                        </VBox>
+                    </GridPane>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

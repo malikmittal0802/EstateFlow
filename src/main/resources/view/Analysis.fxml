@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="root-pane" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AnalysisController">
+
+    <!-- ================================================= -->
+    <!-- HEADER -->
+    <!-- ================================================= -->
+
+    <top>
+
+        <VBox>
+
+            <AnchorPane prefHeight="72" styleClass="header-pane">
+
+                <!-- Back Button -->
+
+                <Button fx:id="btnBack" onAction="#doBack" styleClass="header-back-button" text="← Back" AnchorPane.leftAnchor="25.0" AnchorPane.topAnchor="18.0" />
+
+
+                <!-- Center Title -->
+
+                <VBox alignment="CENTER" mouseTransparent="true" spacing="2" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="10.0">
+
+                    <Label styleClass="header-title" text="EstateFlow Analytics" />
+
+                    <Label style="-fx-text-fill:#C8CDD4;                               -fx-font-size:12px;" text="Business Insights &amp; Performance Dashboard" />
+
+                </VBox>
+
+            </AnchorPane>
+
+            <Pane prefHeight="3" styleClass="brass-rule" />
+
+        </VBox>
+
+    </top>
+
+    <!-- ================================================= -->
+    <!-- BODY -->
+    <!-- ================================================= -->
+
+    <center>
+        <ScrollPane fitToHeight="false" fitToWidth="true" hbarPolicy="NEVER" pannable="true" styleClass="analytics-scroll" vbarPolicy="AS_NEEDED">
+
+        <content>
+
+        <VBox spacing="28">
+
+            <padding>
+
+                <Insets bottom="30" left="30" right="30" top="28" />
+
+            </padding>
+
+            <!-- ============================================= -->
+            <!-- KPI CARDS -->
+            <!-- ============================================= -->
+
+            <GridPane hgap="24" vgap="24">
+
+                <columnConstraints>
+
+                    <ColumnConstraints percentWidth="16.6" />
+
+                    <ColumnConstraints percentWidth="16.6" />
+
+                    <ColumnConstraints percentWidth="16.6" />
+
+                    <ColumnConstraints percentWidth="16.6" />
+
+                    <ColumnConstraints percentWidth="16.6" />
+
+                    <ColumnConstraints percentWidth="17" />
+
+                </columnConstraints>
+
+                <!-- Customers -->
+
+                <VBox minHeight="120" spacing="8" styleClass="analytics-card" GridPane.columnIndex="0">
+
+                    <padding>
+                        <Insets bottom="18" left="18" right="18" top="18" />
+                    </padding>
+
+                    <Label styleClass="analytics-small-title" text="CUSTOMERS" />
+
+                    <Label fx:id="lblCustomers" styleClass="analytics-number" text="0" />
+
+                    <Label styleClass="analytics-caption" text="Registered Customers" />
+
+                </VBox>
+
+                <!-- Properties -->
+
+                <VBox minHeight="120" spacing="8" styleClass="analytics-card" GridPane.columnIndex="1">
+
+                    <padding>
+                        <Insets bottom="18" left="18" right="18" top="18" />
+                    </padding>
+
+                    <Label styleClass="analytics-small-title" text="PROPERTIES" />
+
+                    <Label fx:id="lblProperties" styleClass="analytics-number" text="0" />
+
+                    <Label styleClass="analytics-caption" text="Listed Properties" />
+
+                </VBox>
+
+                <!-- Deals -->
+
+                <VBox minHeight="120" spacing="8" styleClass="analytics-card" GridPane.columnIndex="2">
+
+                    <padding>
+                        <Insets bottom="18" left="18" right="18" top="18" />
+                    </padding>
+
+                    <Label styleClass="analytics-small-title" text="ACTIVE DEALS" />
+
+                    <Label fx:id="lblDeals" styleClass="analytics-number" text="0" />
+
+                    <Label styleClass="analytics-caption" text="Current Deals" />
+
+                </VBox>
+
+                <!-- Sold -->
+
+                <VBox minHeight="120" spacing="8" styleClass="analytics-card" GridPane.columnIndex="3">
+
+                    <padding>
+                        <Insets bottom="18" left="18" right="18" top="18" />
+                    </padding>
+
+                    <Label styleClass="analytics-small-title" text="SOLD" />
+
+                    <Label fx:id="lblSold" styleClass="analytics-number" text="0" />
+
+                    <Label styleClass="analytics-caption" text="Completed Sales" />
+
+                </VBox>
+
+                <!-- Available -->
+
+                <VBox minHeight="120" spacing="8" styleClass="analytics-card" GridPane.columnIndex="4">
+
+                    <padding>
+                        <Insets bottom="18" left="18" right="18" top="18" />
+                    </padding>
+
+                    <Label styleClass="analytics-small-title" text="AVAILABLE" />
+
+                    <Label fx:id="lblAvailable" styleClass="analytics-number" text="0" />
+
+                    <Label styleClass="analytics-caption" text="Ready to Sell" />
+
+                </VBox>
+
+                <!-- Revenue -->
+
+                <VBox minHeight="120" spacing="8" styleClass="analytics-card" GridPane.columnIndex="5">
+
+                    <padding>
+                        <Insets bottom="18" left="18" right="18" top="18" />
+                    </padding>
+
+                    <Label styleClass="analytics-small-title" text="REVENUE" />
+
+                    <Label fx:id="lblRevenue" styleClass="analytics-number" text="₹0" />
+
+                    <Label styleClass="analytics-caption" text="Total Business" />
+
+                </VBox>
+                  <rowConstraints>
+                     <RowConstraints />
+                  </rowConstraints>
+
+            </GridPane>
+
+            <!-- ================================================= -->
+            <!-- MAIN ANALYTICS -->
+            <!-- ================================================= -->
+
+            <HBox spacing="28">
+
+                <!-- ============================================= -->
+                <!-- PROPERTY STATUS -->
+                <!-- ============================================= -->
+
+                <VBox prefWidth="720" spacing="18" styleClass="chart-card" HBox.hgrow="ALWAYS">
+
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <Label styleClass="chart-heading" text="Property Status" />
+
+                        <Pane HBox.hgrow="ALWAYS" />
+
+                        <Label styleClass="analytics-caption" text="Available • Under Deal • Sold" />
+
+                    </HBox>
+
+                    <Separator />
+
+                    <PieChart fx:id="piePropertyStatus" labelsVisible="true" legendVisible="true" minHeight="360" VBox.vgrow="ALWAYS" />
+
+                </VBox>
+
+
+
+                <!-- ============================================= -->
+                <!-- CUSTOMER ANALYSIS -->
+                <!-- ============================================= -->
+
+                <VBox prefWidth="430" spacing="18" styleClass="chart-card">
+
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <Label styleClass="chart-heading" text="Customer Analysis" />
+
+                    <Separator />
+
+                    <PieChart fx:id="pieCustomer" labelsVisible="true" legendVisible="true" minHeight="360" VBox.vgrow="ALWAYS" />
+
+                </VBox>
+
+            </HBox>
+
+
+
+            <!-- ================================================= -->
+            <!-- LOWER ANALYTICS -->
+            <!-- ================================================= -->
+
+            <HBox spacing="28">
+                <!-- ============================================= -->
+                <!-- DEAL ANALYSIS -->
+                <!-- ============================================= -->
+
+                <VBox prefWidth="360" spacing="18" styleClass="chart-card">
+
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <Label styleClass="chart-heading" text="Deal Analysis" />
+
+                    <Separator />
+
+                    <BarChart fx:id="barDealStatus" animated="false" legendVisible="false" minHeight="320" VBox.vgrow="ALWAYS">
+
+                        <xAxis>
+                            <CategoryAxis label="Deal Status" />
+                        </xAxis>
+
+                        <yAxis>
+                            <NumberAxis label="Count" />
+                        </yAxis>
+
+                    </BarChart>
+
+                </VBox>
+
+
+
+                <!-- ============================================= -->
+                <!-- PROPERTY TYPE ANALYSIS -->
+                <!-- ============================================= -->
+
+                <VBox prefWidth="500" spacing="18" styleClass="chart-card" HBox.hgrow="ALWAYS">
+
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <Label styleClass="chart-heading" text="Property Type Analysis" />
+
+                    <Separator />
+
+                    <BarChart fx:id="barPropertyType" animated="false" minHeight="320" VBox.vgrow="ALWAYS">
+
+                        <xAxis>
+                            <CategoryAxis label="Property Type" />
+                        </xAxis>
+
+                        <yAxis>
+                            <NumberAxis label="Properties" />
+                        </yAxis>
+
+                    </BarChart>
+
+                </VBox>
+
+
+
+                <!-- ============================================= -->
+                <!-- QUICK STATISTICS -->
+                <!-- ============================================= -->
+
+                <VBox prefWidth="340" spacing="18" styleClass="chart-card">
+
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+
+                    <Label styleClass="chart-heading" text="Quick Statistics" />
+
+                    <Separator />
+
+                    <GridPane hgap="20" vgap="18">
+
+                        <columnConstraints>
+
+                            <ColumnConstraints percentWidth="75" />
+
+                            <ColumnConstraints percentWidth="25" />
+
+                        </columnConstraints>
+
+                        <Label styleClass="analytics-stat-label" text="Available Properties" GridPane.rowIndex="0" />
+
+                        <Label fx:id="lblAvailableProperties" styleClass="analytics-stat-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+
+                        <Label styleClass="analytics-stat-label" text="Under Deal" GridPane.rowIndex="1" />
+
+                        <Label fx:id="lblUnderDeal" styleClass="analytics-stat-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+
+                        <Label styleClass="analytics-stat-label" text="Sold Properties" GridPane.rowIndex="2" />
+
+                        <Label fx:id="lblSoldProperties" styleClass="analytics-stat-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+
+                        <Label styleClass="analytics-stat-label" text="Buyers" GridPane.rowIndex="3" />
+
+                        <Label fx:id="lblBuyerCount" styleClass="analytics-stat-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+
+                        <Label styleClass="analytics-stat-label" text="Sellers" GridPane.rowIndex="4" />
+
+                        <Label fx:id="lblSellerCount" styleClass="analytics-stat-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+
+                        <Label styleClass="analytics-stat-label" text="Completed Deals" GridPane.rowIndex="5" />
+
+                        <Label fx:id="lblCompletedDeals" styleClass="analytics-stat-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <rowConstraints>
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                        </rowConstraints>
+
+                    </GridPane>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+        </content>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

@@ -1,0 +1,2135 @@
+/* =========================================================
+   EstateFlow Theme v1.0
+   Professional Slate + Copper
+   Used by: CustomerMaster.fxml, PropertyMaster.fxml
+   ========================================================= */
+
+
+/* =========================================================
+                        ROOT
+   ========================================================= */
+
+.root-pane{
+
+    -fx-background-color:#EEF2F7;
+
+    -fx-font-family:"Segoe UI";
+
+}
+
+.main-container{
+
+    -fx-background-color:transparent;
+
+}
+
+
+
+/* =========================================================
+                        HEADER
+   ========================================================= */
+
+.header-pane{
+
+    -fx-background-color:linear-gradient(
+            to right,
+            #232B36,
+            #2D3748
+    );
+
+    -fx-padding:0 30 0 30;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,0.18),
+            12,
+            0.25,
+            0,
+            2
+    );
+
+}
+
+.header-accent{
+
+    -fx-background-color:#B5652D;
+
+    -fx-min-width:5;
+
+    -fx-max-width:5;
+
+    -fx-min-height:26;
+
+    -fx-max-height:26;
+
+    -fx-background-radius:10;
+
+    -fx-translate-x:-34;
+
+}
+
+/* =========================================================
+                    HEADER BACK BUTTON
+   ========================================================= */
+
+.header-back-button{
+
+    -fx-background-color:rgba(255,255,255,0.06);
+
+    -fx-border-color:rgba(255,255,255,0.18);
+
+    -fx-border-width:1;
+
+    -fx-border-radius:8;
+
+    -fx-background-radius:8;
+
+    -fx-cursor:hand;
+
+    -fx-padding:6 12 6 10;
+
+    -fx-effect:none;
+
+}
+
+.header-back-button:hover{
+
+    -fx-background-color:rgba(255,255,255,0.14);
+
+    -fx-border-color:#B5652D;
+
+}
+
+.header-back-icon{
+
+    -fx-fill:white;
+
+    -fx-scale-x:0.75;
+
+    -fx-scale-y:0.75;
+
+}
+
+.header-back-label{
+
+    -fx-text-fill:white;
+
+    -fx-font-size:12.5px;
+
+    -fx-font-weight:600;
+
+}
+
+.header-title{
+
+    -fx-text-fill:white;
+
+    -fx-font-size:23px;
+
+    -fx-font-weight:bold;
+
+    -fx-letter-spacing:0.5px;
+
+    -fx-padding:0 0 0 14;
+
+}
+
+.brass-rule{
+
+    -fx-background-color:#B5652D;
+
+    -fx-min-height:3;
+
+    -fx-max-height:3;
+
+}
+
+
+
+/* =========================================================
+                        CARDS
+   ========================================================= */
+
+.card{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:10;
+
+    -fx-border-radius:10;
+
+    -fx-border-color:#DFE2E7;
+
+    -fx-border-width:1;
+
+    -fx-padding:18;
+
+    -fx-spacing:14;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,0.06),
+            12,
+            0.18,
+            0,
+            2
+    );
+
+}
+
+.card:hover{
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,0.10),
+            16,
+            0.22,
+            0,
+            3
+    );
+
+}
+
+
+
+/* =========================================================
+                    SECTION TITLES
+   ========================================================= */
+
+.card-title{
+
+    -fx-text-fill:#232B36;
+
+    -fx-font-size:15px;
+
+    -fx-font-weight:bold;
+
+    -fx-padding:0 0 8 0;
+
+    -fx-border-color:#B5652D;
+
+    -fx-border-width:0 0 2 0;
+
+    -fx-letter-spacing:1px;
+
+}
+
+
+
+/* =========================================================
+                        LABELS
+   ========================================================= */
+
+.field-label{
+
+    -fx-text-fill:#374151;
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:600;
+
+}
+
+.document-title{
+
+    -fx-text-fill:#6B7280;
+
+    -fx-font-size:12px;
+
+    -fx-font-weight:bold;
+
+    -fx-letter-spacing:0.4px;
+
+}
+/* =========================================================
+                    INPUT CONTROLS
+   ========================================================= */
+
+/* ================= TEXT FIELD ================= */
+
+.input-field{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:8;
+
+    -fx-border-radius:8;
+
+    -fx-border-color:#D6DAE0;
+
+    -fx-border-width:1;
+
+    -fx-font-size:13px;
+
+    -fx-text-fill:#1E2430;
+
+    -fx-padding:7 12 7 12;
+
+    -fx-prompt-text-fill:#9CA3AF;
+
+}
+
+/* ================= HOVER ================= */
+
+.input-field:hover{
+
+    -fx-border-color:#BAC2CC;
+
+}
+
+/* ================= FOCUS ================= */
+
+.input-field:focused{
+
+    -fx-background-color:white;
+
+    -fx-border-color:#B5652D;
+
+    -fx-border-width:2;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(181,101,45,0.22),
+            8,
+            0.25,
+            0,
+            0
+    );
+
+}
+
+/* =========================================================
+                    COMBO BOX
+   ========================================================= */
+
+.combo-box{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:8;
+
+    -fx-border-radius:8;
+
+    -fx-border-color:#D6DAE0;
+
+    -fx-border-width:1;
+
+    -fx-mark-color:#B5652D;
+
+}
+
+/* Entire ComboBox Hover */
+
+.combo-box:hover{
+
+    -fx-border-color:#B5652D;
+
+    -fx-background-color:#FCFAF8;
+
+}
+
+/* Arrow Button */
+
+.combo-box .arrow-button{
+
+    -fx-background-color:transparent;
+
+    -fx-background-radius:0 8 8 0;
+
+}
+
+.combo-box:hover .arrow-button{
+
+    -fx-background-color:#F7EFE8;
+
+}
+
+/* Arrow */
+
+.combo-box .arrow{
+
+    -fx-background-color:#B5652D;
+
+}
+
+/* Focus */
+
+.combo-box:focused{
+
+    -fx-border-color:#B5652D;
+
+    -fx-border-width:2;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(181,101,45,0.25),
+            8,
+            0.2,
+            0,
+            0
+    );
+
+}
+
+/* =========================================================
+                        TEXT AREA
+   ========================================================= */
+
+.text-area.input-field{
+
+    -fx-background-color:transparent;
+
+    -fx-border-color:#D6DAE0;
+
+    -fx-border-radius:8;
+
+    -fx-background-radius:8;
+
+}
+
+.text-area.input-field .content{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:8;
+
+}
+
+.text-area.input-field:focused{
+
+    -fx-border-color:#B5652D;
+
+    -fx-border-width:2;
+
+}
+
+/* =========================================================
+                    TEXT SELECTION
+   ========================================================= */
+
+.text-input{
+
+    -fx-highlight-fill:#B5652D;
+
+    -fx-highlight-text-fill:white;
+
+}
+/* =========================================================
+                    IMAGE SECTION
+   ========================================================= */
+
+.image-box{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:10;
+
+    -fx-border-radius:10;
+
+    -fx-border-color:#D6DAE0;
+
+    -fx-border-width:1.5;
+
+    -fx-border-style:dashed;
+
+    -fx-min-width:155;
+
+    -fx-min-height:130;
+
+    -fx-max-width:155;
+
+    -fx-max-height:130;
+
+    -fx-alignment:center;
+
+    -fx-padding:10;
+
+}
+
+.image-box:hover{
+
+    -fx-background-color:#FCFAF8;
+
+    -fx-border-color:#B5652D;
+
+}
+
+
+
+/* =========================================================
+                    IMAGE VIEW
+   ========================================================= */
+
+.image-view{
+
+    -fx-fit-width:125;
+
+    -fx-fit-height:110;
+
+}
+
+
+
+/* =========================================================
+                    PLACEHOLDER
+   ========================================================= */
+
+.placeholder-icon{
+
+    -fx-fill:#C4CAD3;
+
+    -fx-scale-x:0.90;
+
+    -fx-scale-y:0.90;
+
+}
+
+.placeholder-text{
+
+    -fx-text-fill:#9AA1AC;
+
+    -fx-font-size:10px;
+
+    -fx-font-weight:bold;
+
+    -fx-letter-spacing:0.5px;
+
+}
+
+
+
+/* =========================================================
+                    SVG ICONS
+   ========================================================= */
+
+.btn-icon-light{
+
+    -fx-fill:white;
+
+    -fx-scale-x:0.72;
+
+    -fx-scale-y:0.72;
+
+}
+
+.btn-icon-outline{
+
+    -fx-fill:#374151;
+
+    -fx-scale-x:0.72;
+
+    -fx-scale-y:0.72;
+
+}
+
+
+
+/* =========================================================
+                    BUTTON LABELS
+   ========================================================= */
+
+.btn-label-light{
+
+    -fx-text-fill:white;
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:600;
+
+}
+
+.btn-label-outline{
+
+    -fx-text-fill:#374151;
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:600;
+
+}
+
+
+
+/* =========================================================
+                    BUTTON BASE
+   ========================================================= */
+
+.button{
+
+    -fx-background-radius:8;
+
+    -fx-border-radius:8;
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:600;
+
+    -fx-cursor:hand;
+
+    -fx-padding:7 16 7 16;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,0.08),
+            8,
+            0.20,
+            0,
+            2
+    );
+
+}
+
+.button:hover{
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,0.15),
+            10,
+            0.25,
+            0,
+            2
+    );
+
+}
+
+.button:pressed{
+
+    -fx-scale-x:0.98;
+
+    -fx-scale-y:0.98;
+
+}
+
+
+
+/* =========================================================
+                    PRIMARY BUTTON
+   ========================================================= */
+
+.primary-button{
+
+    -fx-background-color:#B5652D;
+
+}
+
+.primary-button:hover{
+
+    -fx-background-color:#9A5525;
+
+}
+
+
+
+/* =========================================================
+                    SAVE BUTTON
+   ========================================================= */
+
+.save-button{
+
+    -fx-background-color:#B5652D;
+    -fx-text-fill:white;
+}
+
+.save-button:hover{
+
+    -fx-background-color:#9A5525;
+
+}
+
+
+
+/* =========================================================
+                    UPDATE BUTTON
+   ========================================================= */
+
+.update-button{
+
+    -fx-background-color:#334155;
+    -fx-text-fill:white;
+
+}
+
+.update-button:hover{
+
+    -fx-background-color:#1E293B;
+
+}
+
+
+
+/* =========================================================
+                    DELETE BUTTON
+   ========================================================= */
+
+.delete-button{
+
+    -fx-background-color:#B42318;
+
+}
+
+.delete-button:hover{
+
+    -fx-background-color:#912018;
+
+}
+
+
+
+/* =========================================================
+                    OUTLINE BUTTON
+   ========================================================= */
+
+.outline-button{
+
+    -fx-background-color:white;
+
+    -fx-border-color:#D6DAE0;
+
+    -fx-border-width:1;
+
+}
+
+.outline-button:hover{
+
+    -fx-background-color:#F8F9FB;
+
+    -fx-border-color:#B5652D;
+
+}
+/* =========================================================
+                    DISABLED CONTROLS
+   ========================================================= */
+
+.button:disabled,
+.text-field:disabled,
+.combo-box:disabled,
+.text-area:disabled{
+
+    -fx-opacity:0.55;
+
+}
+
+
+
+/* =========================================================
+                    BUTTON FOCUS
+   ========================================================= */
+
+.button:focused{
+
+    -fx-focus-color:transparent;
+
+    -fx-faint-focus-color:transparent;
+
+}
+
+
+
+/* =========================================================
+                    SCROLL BAR
+   ========================================================= */
+
+.scroll-bar{
+
+    -fx-background-color:transparent;
+
+}
+
+.scroll-bar .track{
+
+    -fx-background-color:transparent;
+
+}
+
+.scroll-bar .thumb{
+
+    -fx-background-color:#C5CBD3;
+
+    -fx-background-radius:10;
+
+}
+
+.scroll-bar .thumb:hover{
+
+    -fx-background-color:#AAB2BD;
+
+}
+
+.increment-button,
+.decrement-button{
+
+    -fx-background-color:transparent;
+
+    -fx-padding:0;
+
+}
+
+.increment-arrow,
+.decrement-arrow{
+
+    -fx-shape:"";
+
+}
+
+
+
+/* =========================================================
+                    SEPARATOR
+   ========================================================= */
+
+.separator .line{
+
+    -fx-border-color:#E5E7EB;
+
+    -fx-border-width:1 0 0 0;
+
+}
+
+
+
+/* =========================================================
+                    IMAGE VIEW
+   ========================================================= */
+
+.image-view{
+
+    -fx-background-radius:8;
+
+}
+
+
+
+/* =========================================================
+                    TOOLTIP
+   ========================================================= */
+
+.tooltip{
+
+    -fx-background-color:#232B36;
+
+    -fx-text-fill:white;
+
+    -fx-font-size:12px;
+
+    -fx-background-radius:6;
+
+    -fx-padding:6 10 6 10;
+
+}
+
+
+
+/* =========================================================
+                    TABLE VIEW
+        (Future Property/Reports Module)
+   ========================================================= */
+
+.table-view{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:8;
+
+    -fx-border-radius:8;
+
+    -fx-border-color:#DFE2E7;
+
+}
+
+.table-view .column-header{
+
+    -fx-background-color:#232B36;
+
+}
+
+.table-view .column-header-background{
+
+    -fx-background-color:#232B36;
+
+}
+
+.table-view .column-header .label{
+
+    -fx-text-fill:white;
+
+    -fx-font-weight:bold;
+
+}
+
+.table-row-cell:selected{
+
+    -fx-background-color:#B5652D;
+
+}
+
+.table-row-cell:selected .text{
+
+    -fx-fill:white;
+
+}
+
+
+
+/* =========================================================
+                    DATE PICKER
+        (Future Modules)
+   ========================================================= */
+
+.date-picker{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:8;
+
+    -fx-border-radius:8;
+
+    -fx-border-color:#D6DAE0;
+
+}
+
+.date-picker:focused{
+
+    -fx-border-color:#B5652D;
+
+    -fx-border-width:2;
+
+}
+
+
+
+/* =========================================================
+                    CHECK BOX
+   ========================================================= */
+
+.check-box{
+
+    -fx-font-size:13px;
+
+}
+
+.check-box:selected .mark{
+
+    -fx-background-color:white;
+
+}
+
+.check-box:selected .box{
+
+    -fx-background-color:#B5652D;
+
+}
+
+
+
+/* =========================================================
+                    RADIO BUTTON (default JavaFX class)
+   ========================================================= */
+
+.radio-button{
+
+    -fx-font-size:13px;
+
+}
+
+.radio-button:selected .dot{
+
+    -fx-background-color:#B5652D;
+
+}
+
+
+
+/* =========================================================
+        RADIO BUTTON (themed — used on Property Master:
+        Property Type / Construction Type toggle groups)
+   ========================================================= */
+
+.theme-radio{
+
+    -fx-font-size:13px;
+    -fx-font-weight:600;
+    -fx-text-fill:#374151;
+
+    -fx-padding:6 14 6 0;
+
+    -fx-label-padding:0 0 0 6;
+
+}
+
+.theme-radio .radio{
+
+    -fx-background-color:white;
+
+    -fx-border-color:#D6DAE0;
+    -fx-padding:6;
+    -fx-border-width:1.5;
+
+    -fx-border-radius:10;
+
+    -fx-background-radius:10;
+
+    -fx-padding:5;
+
+}
+
+.theme-radio:hover .radio{
+
+    -fx-border-color:#B5652D;
+
+}
+
+.theme-radio:selected .radio{
+
+    -fx-border-color:#B5652D;
+
+}
+
+.theme-radio:selected .dot{
+
+    -fx-background-color:#B5652D;
+
+    -fx-background-insets:0;
+
+    -fx-padding:4px;
+
+}
+
+.theme-radio:focused .radio{
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(181,101,45,0.22),
+            8,
+            0.25,
+            0,
+            0
+    );
+
+}
+
+
+
+/* =========================================================
+                    SMOOTH RENDERING
+   ========================================================= */
+
+.card,
+.button,
+.input-field,
+.image-box,
+.table-view{
+
+    -fx-snap-to-pixel:false;
+
+}
+
+
+
+/* =========================================================
+                PROFESSIONAL HOVER EFFECT
+   ========================================================= */
+
+.card:hover{
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,0.10),
+            16,
+            0.20,
+            0,
+            3
+    );
+
+}
+
+
+/* =========================================================
+                    DASHBOARD (Dashboard.fxml)
+   ========================================================= */
+
+.dashboard-heading{
+
+    -fx-text-fill:#232B36;
+
+    -fx-font-size:22px;
+
+    -fx-font-weight:bold;
+
+}
+
+.dashboard-subtitle{
+
+    -fx-text-fill:#6B7280;
+
+    -fx-font-size:12.5px;
+
+}
+
+.dashboard-card{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:10;
+
+    -fx-border-radius:10;
+
+    -fx-border-color:#DFE2E7;
+
+    -fx-border-width:1;
+
+    -fx-padding:20;
+
+    -fx-cursor:hand;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,0.06),
+            10,
+            0.16,
+            0,
+            2
+    );
+
+}
+
+.dashboard-card:hover{
+
+    -fx-border-color:#B5652D;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(181,101,45,0.20),
+            14,
+            0.22,
+            0,
+            3
+    );
+
+}
+
+.dashboard-icon-badge{
+
+    -fx-background-color:#FBF3EA;
+
+    -fx-background-radius:10;
+
+    -fx-min-width:46;
+
+    -fx-min-height:46;
+
+    -fx-max-width:46;
+
+    -fx-max-height:46;
+
+}
+
+.dashboard-icon{
+
+    -fx-fill:#B5652D;
+
+    -fx-scale-x:0.85;
+
+    -fx-scale-y:0.85;
+
+}
+
+.dashboard-card-title{
+
+    -fx-text-fill:#232B36;
+
+    -fx-font-size:15px;
+
+    -fx-font-weight:bold;
+
+}
+
+.dashboard-card-desc{
+
+    -fx-text-fill:#6B7280;
+
+    -fx-font-size:12px;
+
+}
+
+
+/* =========================================================
+                    LOGIN SCREEN (Login.fxml)
+   ========================================================= */
+
+.login-root{
+
+    -fx-background-color:#EEF2F7;
+
+    -fx-font-family:"Segoe UI";
+
+}
+
+/* ================= BRAND PANEL (LEFT) ================= */
+
+.login-brand-panel{
+
+    -fx-background-color:linear-gradient(
+            to bottom right,
+            #232B36,
+            #16202B
+    );
+
+}
+
+/* decorative soft glow blobs */
+
+.login-glow-large{
+
+    -fx-background-color:radial-gradient(
+            center 50% 50%, radius 100%,
+            rgba(181,101,45,0.22) 0%,
+            rgba(181,101,45,0.0) 70%
+    );
+
+    -fx-min-width:420;
+
+    -fx-min-height:420;
+
+    -fx-max-width:420;
+
+    -fx-max-height:420;
+
+}
+
+.login-glow-small{
+
+    -fx-background-color:radial-gradient(
+            center 50% 50%, radius 100%,
+            rgba(255,255,255,0.05) 0%,
+            rgba(255,255,255,0.0) 70%
+    );
+
+    -fx-min-width:260;
+
+    -fx-min-height:260;
+
+    -fx-max-width:260;
+
+    -fx-max-height:260;
+
+}
+
+.login-logo-badge{
+
+    -fx-background-color:rgba(255,255,255,0.03);
+
+    -fx-border-color:#B5652D;
+
+    -fx-border-width:1.5;
+
+    -fx-border-radius:50%;
+
+    -fx-background-radius:50%;
+
+    -fx-min-width:82;
+
+    -fx-min-height:82;
+
+    -fx-max-width:82;
+
+    -fx-max-height:82;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(181,101,45,0.40),
+            22,
+            0.35,
+            0,
+            0
+    );
+
+}
+
+.login-logo-ring{
+
+    -fx-background-color:radial-gradient(
+            center 50% 50%, radius 60%,
+            rgba(181,101,45,0.30) 0%,
+            rgba(181,101,45,0.0) 100%
+    );
+
+    -fx-min-width:60;
+
+    -fx-min-height:60;
+
+    -fx-max-width:60;
+
+    -fx-max-height:60;
+
+}
+
+.login-logo-icon{
+
+    -fx-fill:#C9803F;
+
+    -fx-scale-x:1.2;
+
+    -fx-scale-y:1.2;
+
+}
+
+.login-brand-title{
+
+    -fx-text-fill:white;
+
+    -fx-font-family:"Georgia";
+
+    -fx-font-size:30px;
+
+    -fx-font-weight:bold;
+
+    -fx-letter-spacing:0.5px;
+
+}
+
+.login-brand-tagline{
+
+    -fx-text-fill:#9CA6B5;
+
+    -fx-font-size:12.5px;
+
+    -fx-letter-spacing:0.6px;
+
+}
+
+.login-divider{
+
+    -fx-background-color:linear-gradient(
+            to right,
+            rgba(181,101,45,0),
+            #B5652D,
+            rgba(181,101,45,0)
+    );
+
+    -fx-min-height:1.5;
+
+    -fx-max-height:1.5;
+
+}
+
+.login-feature-tag{
+
+    -fx-text-fill:#8792A2;
+
+    -fx-font-size:10px;
+
+    -fx-font-weight:bold;
+
+    -fx-letter-spacing:1.4px;
+
+}
+
+.login-feature-dot{
+
+    -fx-text-fill:#B5652D;
+
+    -fx-font-size:10px;
+
+}
+
+.login-brand-footer{
+
+    -fx-text-fill:#5C6675;
+
+    -fx-font-size:10.5px;
+
+}
+
+/* ================= SEAM ================= */
+
+.login-seam{
+
+    -fx-background-color:linear-gradient(
+            to bottom,
+            rgba(181,101,45,0),
+            rgba(181,101,45,0.6),
+            rgba(181,101,45,0)
+    );
+
+}
+
+/* ================= FORM PANEL (RIGHT) ================= */
+
+.login-form-panel{
+
+    -fx-background-color:radial-gradient(
+            center 30% 20%, radius 90%,
+            #FFFFFF 0%,
+            #F5F3EF 100%
+    );
+
+}
+
+.login-monogram{
+
+    -fx-text-fill:#E7E2D6;
+
+    -fx-font-family:"Georgia";
+
+    -fx-font-size:46px;
+
+    -fx-font-weight:bold;
+
+}
+
+.login-card{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:16;
+
+    -fx-border-radius:16;
+
+    -fx-border-color:#EAECEF;
+
+    -fx-border-width:1;
+
+    -fx-padding:36;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(20,30,50,0.10),
+            30,
+            0.2,
+            0,
+            10
+    );
+
+}
+
+.login-heading{
+
+    -fx-text-fill:#232B36;
+
+    -fx-font-family:"Georgia";
+
+    -fx-font-size:26px;
+
+    -fx-font-weight:bold;
+
+}
+
+.login-subheading{
+
+    -fx-text-fill:#6B7280;
+
+    -fx-font-size:12.5px;
+
+}
+
+.login-icon-badge{
+
+    -fx-background-color:#FBF3EA;
+
+    -fx-background-radius:8;
+
+    -fx-min-width:42;
+
+    -fx-min-height:42;
+
+    -fx-max-width:42;
+
+    -fx-max-height:42;
+
+}
+
+.login-icon{
+
+    -fx-fill:#B5652D;
+
+    -fx-scale-x:0.85;
+
+    -fx-scale-y:0.85;
+
+}
+
+.login-input{
+
+    -fx-font-size:13.5px;
+
+}
+
+.login-checkbox{
+
+    -fx-font-size:12.5px;
+
+    -fx-text-fill:#374151;
+
+}
+
+.login-checkbox .box{
+
+    -fx-background-color:white;
+
+    -fx-border-color:#D6DAE0;
+
+    -fx-border-radius:4;
+
+    -fx-background-radius:4;
+
+}
+
+.login-checkbox:selected .mark{
+
+    -fx-background-color:white;
+
+}
+
+.login-checkbox:selected .box{
+
+    -fx-background-color:#B5652D;
+
+    -fx-border-color:#B5652D;
+
+}
+
+.login-status-text{
+
+    -fx-text-fill:#B42318;
+
+    -fx-font-size:12px;
+
+    -fx-font-weight:600;
+
+}
+
+.login-button{
+
+    -fx-background-color:linear-gradient(
+            to bottom right,
+            #C9803F,
+            #B5652D
+    );
+
+    -fx-background-radius:10;
+
+    -fx-cursor:hand;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(181,101,45,0.35),
+            18,
+            0.3,
+            0,
+            4
+    );
+
+}
+
+.login-button:hover{
+
+    -fx-background-color:linear-gradient(
+            to bottom right,
+            #B5652D,
+            #9A5525
+    );
+
+}
+
+.login-button:pressed{
+
+    -fx-scale-x:0.98;
+
+    -fx-scale-y:0.98;
+
+}
+
+.login-footer-text{
+
+    -fx-text-fill:#9CA3AF;
+
+    -fx-font-size:10.5px;
+
+}
+
+.header-back-button{
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 6 12;
+}
+
+.header-back-button:hover{
+    -fx-background-color: rgba(255,255,255,0.10);
+}
+
+.header-back-button:pressed{
+    -fx-background-color: rgba(255,255,255,0.18);
+}
+
+/* ===========================
+   MAIN SCROLLPANE
+   =========================== */
+
+.main-scroll{
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.main-scroll > .viewport{
+    -fx-background-color: transparent;
+}
+
+.main-scroll .corner{
+    -fx-background-color: transparent;
+}
+
+.main-scroll .scroll-bar:vertical{
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+
+.main-scroll .scroll-bar:vertical .track{
+    -fx-background-color: transparent;
+}
+
+.main-scroll .scroll-bar:vertical .thumb{
+    -fx-background-color: #c9c9c9;
+    -fx-background-radius: 20;
+}
+
+.main-scroll .scroll-bar:vertical .thumb:hover{
+    -fx-background-color: #b5652d;
+}
+
+.main-scroll .increment-button,
+.main-scroll .decrement-button{
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.main-scroll .increment-arrow,
+.main-scroll .decrement-arrow{
+    -fx-padding: 0;
+    -fx-shape: "";
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #D8DCE3;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F3F4F6;
+}
+
+/* ================= LOGIN CARD ================= */
+
+.login-card{
+
+    -fx-background-color: white;
+
+    -fx-background-radius: 24;
+
+    -fx-border-radius: 24;
+
+    -fx-effect: dropshadow(gaussian,
+    rgba(0,0,0,.18),
+    28,
+    0.25,
+    0,
+    10);
+
+}
+
+/* ================= INPUT ================= */
+
+.login-input{
+
+    -fx-pref-height:46;
+
+    -fx-background-radius:12;
+
+    -fx-border-radius:12;
+
+    -fx-font-size:14px;
+
+    -fx-padding:0 16 0 16;
+
+}
+
+.login-input:focused{
+
+    -fx-border-color:#C96B1A;
+
+    -fx-border-width:2;
+
+}
+
+/* ================= ICON BOX ================= */
+
+.login-icon-box{
+
+    -fx-background-color:#FFF5EC;
+
+    -fx-background-radius:12;
+
+}
+
+.login-icon{
+
+    -fx-fill:#C96B1A;
+
+    -fx-scale-x:1.15;
+
+    -fx-scale-y:1.15;
+
+}
+
+/* ================= LOGIN BUTTON ================= */
+
+.login-button{
+
+    -fx-background-color:linear-gradient(to right,#D8791F,#C56615);
+
+    -fx-background-radius:14;
+
+    -fx-cursor:hand;
+
+    -fx-effect:dropshadow(gaussian,
+    rgba(201,107,26,.35),
+    18,
+    .25,
+    0,
+    6);
+
+}
+
+.login-button:hover{
+
+    -fx-background-color:linear-gradient(to right,#E28A2F,#D06D18);
+
+}
+
+/* ================= FEATURE CHIPS ================= */
+
+.feature-chip{
+
+    -fx-background-color:rgba(255,255,255,.08);
+
+    -fx-background-radius:18;
+
+    -fx-padding:8 18;
+
+    -fx-text-fill:white;
+
+    -fx-font-size:12px;
+
+    -fx-font-weight:700;
+
+}
+
+/* ================= WATERMARK ================= */
+
+.login-watermark{
+
+    -fx-font-size:60px;
+
+    -fx-font-weight:900;
+
+    -fx-opacity:.05;
+
+    -fx-padding:22;
+
+}
+
+/* ================= FOOTER ================= */
+
+.login-footer-text{
+
+    -fx-text-fill:#666;
+
+    -fx-font-size:12px;
+
+}
+
+.login-footer-version{
+
+    -fx-text-fill:#9A9A9A;
+
+    -fx-font-size:11px;
+
+}
+
+/* ================= LINK ================= */
+
+.login-link{
+
+    -fx-text-fill:#C96B1A;
+
+    -fx-border-color:transparent;
+
+}
+
+.login-link:hover{
+
+    -fx-underline:true;
+
+
+
+}
+
+.dashboard-summary-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #232B36;
+}
+
+/* ==========================================================
+                    ANALYSIS PAGE
+========================================================== */
+
+/* ---------- Summary Cards ---------- */
+
+.analytics-card{
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #D9DDE2;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12),12,0,0,3);
+}
+
+.analytics-card:hover{
+    -fx-effect: dropshadow(gaussian, rgba(181,101,45,0.35),18,0,0,3);
+}
+
+.analytics-card-title{
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5C6570;
+}
+
+.analytics-card-number{
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B5652D;
+}
+
+
+/* ---------- Chart Container ---------- */
+
+.chart-card{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:16;
+
+    -fx-border-radius:16;
+
+    -fx-border-color:#E7EAF0;
+
+    -fx-border-width:1;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,.08),
+            14,
+            .18,
+            0,
+            3
+    );
+
+}
+
+
+/* ---------- Chart Heading ---------- */
+
+.chart-heading{
+
+    -fx-font-size:22px;
+
+    -fx-font-weight:bold;
+
+    -fx-text-fill:#232B36;
+
+}
+
+
+/* ---------- Pie Chart ---------- */
+
+.chart{
+    -fx-background-color: transparent;
+}
+
+.chart-title{
+    -fx-text-fill:#232B36;
+    -fx-font-size:16px;
+    -fx-font-weight:bold;
+}
+
+.chart-legend{
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item{
+    -fx-text-fill:#232B36;
+}
+
+.chart-pie-label{
+    -fx-font-size:13px;
+    -fx-font-weight:bold;
+    -fx-fill:#232B36;
+}
+
+/* Pie Colours */
+
+.default-color0.chart-pie{
+    -fx-pie-color:#4CAF50;
+}
+
+.default-color1.chart-pie{
+    -fx-pie-color:#2196F3;
+}
+
+.default-color2.chart-pie{
+    -fx-pie-color:#FFC107;
+}
+
+
+
+/* ---------- Bar Chart ---------- */
+
+.axis{
+    -fx-tick-label-fill:#232B36;
+    -fx-font-size:12px;
+}
+
+.axis-label{
+    -fx-text-fill:#232B36;
+    -fx-font-weight:bold;
+}
+
+.chart-horizontal-grid-lines{
+    -fx-stroke:#E8E8E8;
+}
+
+.chart-vertical-grid-lines{
+    -fx-stroke:#E8E8E8;
+}
+
+.chart-bar{
+    -fx-bar-fill:#B5652D;
+}
+
+
+/* ---------- Scroll Pane ---------- */
+
+.scroll-pane{
+    -fx-background-color:transparent;
+}
+
+.scroll-pane > .viewport{
+    -fx-background-color:transparent;
+}
+
+/* ===================================================
+                ANALYSIS BUTTONS
+=================================================== */
+
+.primary-button{
+
+    -fx-background-color:#B5652D;
+    -fx-text-fill:white;
+
+    -fx-font-size:14px;
+    -fx-font-weight:bold;
+
+    -fx-background-radius:10;
+    -fx-padding:8 22;
+
+}
+
+.primary-button:hover{
+
+    -fx-background-color:#9D5527;
+
+}
+
+.primary-button:pressed{
+
+    -fx-background-color:#83451D;
+
+}
+
+
+.outline-button{
+
+    -fx-background-color:white;
+
+    -fx-text-fill:#232B36;
+
+    -fx-border-color:#D6DAE0;
+    -fx-border-width:1.2;
+
+    -fx-background-radius:10;
+    -fx-border-radius:10;
+
+    -fx-font-size:14px;
+    -fx-font-weight:bold;
+
+    -fx-padding:8 22;
+
+}
+
+.outline-button:hover{
+
+    -fx-background-color:#F8F9FB;
+
+    -fx-border-color:#B5652D;
+
+}
+
+.outline-button:pressed{
+
+    -fx-background-color:#ECECEC;
+
+}
+
+/* =========================================================
+                ANALYTICS DASHBOARD
+========================================================= */
+
+.analytics-small-title{
+
+    -fx-text-fill:#8A94A6;
+
+    -fx-font-size:11px;
+
+    -fx-font-weight:bold;
+
+    -fx-letter-spacing:1.2px;
+
+}
+
+.analytics-number{
+
+    -fx-text-fill:#232B36;
+
+    -fx-font-size:30px;
+
+    -fx-font-weight:bold;
+
+}
+
+.analytics-caption{
+
+    -fx-text-fill:#9CA3AF;
+
+    -fx-font-size:12px;
+
+}
+
+.chart-card{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:14;
+
+    -fx-border-radius:14;
+
+    -fx-border-color:#E4E7EC;
+
+    -fx-padding:18;
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(0,0,0,.08),
+            12,
+            .20,
+            0,
+            3
+    );
+
+}
+
+.chart-card:hover{
+
+    -fx-effect:dropshadow(
+            gaussian,
+            rgba(181,101,45,.18),
+            18,
+            .25,
+            0,
+            3
+    );
+
+}
+
+.chart-heading{
+
+    -fx-font-size:18px;
+
+    -fx-font-weight:bold;
+
+    -fx-text-fill:#232B36;
+
+}
+/* ==========================================
+            QUICK STATISTICS
+========================================== */
+
+.analytics-stat-label{
+
+    -fx-font-size:13px;
+
+    -fx-text-fill:#6B7280;
+
+    -fx-font-weight:600;
+
+}
+
+.analytics-stat-value{
+
+    -fx-font-size:18px;
+
+    -fx-font-weight:bold;
+
+    -fx-text-fill:#232B36;
+
+}
+
+/* ================= ANALYTICS BACK BUTTON ================= */
+
+.header-back-button{
+
+    -fx-background-color:rgba(255,255,255,0.08);
+
+    -fx-text-fill:white;
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:bold;
+
+    -fx-background-radius:10;
+
+    -fx-border-radius:10;
+
+    -fx-border-color:rgba(255,255,255,0.18);
+
+    -fx-border-width:1;
+
+    -fx-padding:8 18;
+
+}
+
+.header-back-button:hover{
+
+    -fx-background-color:rgba(255,255,255,0.15);
+
+    -fx-border-color:#B5652D;
+
+}
+
+.header-back-button:pressed{
+
+    -fx-background-color:rgba(255,255,255,0.22);
+
+}
