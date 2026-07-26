@@ -144,7 +144,7 @@ public class EmailTemplates {
 
 </body>
 </html>
-""".formatted(name,name,type, mobile, email);
+""".formatted(name,name,email, mobile,type);
 
     }
 
