@@ -1,4 +1,4 @@
-# 🏠 EstateFlow
+# 🏡 EstateFlow
 
 ### Your Trusted Real Estate Assistant
 
